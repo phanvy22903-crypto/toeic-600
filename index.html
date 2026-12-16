@@ -1,0 +1,5261 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TOEIC 4 kỹ năng</title>
+<style>
+:root{--bg:#f4f6fb;--card:#fff;--ink:#1c2433;--mute:#667085;--line:#e3e7ef;--pri:#2f5bea;--soft:#eaf0ff;--ok:#12805c;--okbg:#e3f6ee;--bad:#c4362f;--badbg:#fdeceb;--warn:#fff5da}
+@media(prefers-color-scheme:dark){:root{--bg:#10131a;--card:#181d27;--ink:#e8ecf4;--mute:#97a1b5;--line:#2a3140;--pri:#7b9bff;--soft:#222c48;--ok:#4fd1a0;--okbg:#15342a;--bad:#ff8a82;--badbg:#3a1f22;--warn:#3a3016}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,"Segoe UI",sans-serif}
+header{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line)}
+nav{display:flex;gap:4px;overflow-x:auto;max-width:860px;margin:auto;padding:8px}
+nav button{white-space:nowrap;border:0;background:none;color:var(--mute);padding:8px 12px;border-radius:99px}
+nav button.on{background:var(--pri);color:#fff}
+main{max-width:860px;margin:auto;padding:14px 12px 60px}
+h1{font-size:1.35rem;margin:6px 0 12px}h2{font-size:1.08rem;margin:0 0 8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:12px}
+.mute{color:var(--mute);font-size:.9rem}
+button{font:inherit;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:9px 14px;min-height:42px}
+button.pri{background:var(--pri);border-color:var(--pri);color:#fff}
+button:disabled{opacity:.5;cursor:default}
+input,select,textarea{font:inherit;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:8px 10px;max-width:100%}
+textarea{width:100%;min-height:180px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.opt{display:block;width:100%;text-align:left;margin:6px 0}
+.opt.sel{border-color:var(--pri);background:var(--soft)}
+.opt.ok{background:var(--okbg);border-color:var(--ok);opacity:1}
+.opt.bad{background:var(--badbg);border-color:var(--bad);opacity:1}
+.ex{background:var(--soft);border-radius:10px;padding:10px;margin-top:6px;font-size:.93rem}
+.warn{background:var(--warn);border-radius:10px;padding:10px}
+.pass{white-space:pre-line;border-left:3px solid var(--pri);padding-left:12px;margin:8px 0}
+.bar{height:8px;background:var(--line);border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:var(--pri)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.big{font-size:2rem;font-weight:700;font-variant-numeric:tabular-nums}
+.flash{min-height:170px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;cursor:pointer}
+label.task{display:flex;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
+label.task input{width:20px;height:20px;flex:none}
+</style>
+</head>
+<body>
+<header><nav id="nav"></nav></header>
+<main id="app"></main>
+<script>
+const DATA = {
+ "meta": {
+  "title": "TOEIC 4 kỹ năng",
+  "version": 2,
+  "targets": {
+   "listeningReading": 600,
+   "listeningMin": 275,
+   "readingMin": 275,
+   "speaking": 120,
+   "writing": 120
+  },
+  "startDate": "2026-12-21",
+  "totalWeeks": 28,
+  "language": "vi"
+ },
+ "parts": [
+  {
+   "part": 1,
+   "name": "Tranh",
+   "questions": 6,
+   "target": 5
+  },
+  {
+   "part": 2,
+   "name": "Hỏi đáp",
+   "questions": 25,
+   "target": 18
+  },
+  {
+   "part": 3,
+   "name": "Hội thoại",
+   "questions": 39,
+   "target": 24
+  },
+  {
+   "part": 4,
+   "name": "Bài nói",
+   "questions": 30,
+   "target": 18
+  },
+  {
+   "part": 5,
+   "name": "Điền câu",
+   "questions": 30,
+   "target": 21
+  },
+  {
+   "part": 6,
+   "name": "Điền đoạn",
+   "questions": 16,
+   "target": 10
+  },
+  {
+   "part": 7,
+   "name": "Đọc hiểu",
+   "questions": 54,
+   "target": 29
+  }
+ ],
+ "speakingFormat": [
+  {
+   "questions": "1–2",
+   "task": "Đọc to một đoạn",
+   "prep": "45 giây",
+   "response": "45 giây mỗi câu"
+  },
+  {
+   "questions": "3–4",
+   "task": "Tả tranh",
+   "prep": "45 giây",
+   "response": "30 giây mỗi câu"
+  },
+  {
+   "questions": "5–7",
+   "task": "Trả lời câu hỏi",
+   "prep": "3 giây",
+   "response": "15 giây; câu 7: 30 giây"
+  },
+  {
+   "questions": "8–10",
+   "task": "Trả lời theo thông tin cho sẵn",
+   "prep": "45 giây đọc, 3 giây mỗi câu",
+   "response": "15 giây; câu 10: 30 giây"
+  },
+  {
+   "questions": "11",
+   "task": "Nêu ý kiến",
+   "prep": "45 giây",
+   "response": "60 giây"
+  }
+ ],
+ "writingFormat": [
+  {
+   "questions": "1–5",
+   "task": "Viết câu theo tranh, dùng 2 từ cho sẵn",
+   "time": "8 phút cho cả 5 câu"
+  },
+  {
+   "questions": "6–7",
+   "task": "Trả lời email",
+   "time": "10 phút mỗi email"
+  },
+  {
+   "questions": "8",
+   "task": "Bài luận nêu ý kiến",
+   "time": "30 phút"
+  }
+ ],
+ "speakingWritingRubric": {
+  "speaking": [
+   "Phát âm dễ hiểu",
+   "Trả lời đúng câu hỏi",
+   "Nói liền mạch, đủ thời gian",
+   "Ngữ pháp và từ vựng",
+   "Có lý do và ví dụ (câu 11)"
+  ],
+  "writing": [
+   "Làm đủ yêu cầu của đề",
+   "Câu đúng ngữ pháp",
+   "Từ vựng phù hợp, ít lặp",
+   "Có từ nối, sắp xếp rõ",
+   "Giọng lịch sự (email), có ví dụ (bài luận)"
+  ],
+  "scale": "Mỗi tiêu chí 0–3. Đây là thang tự theo dõi, không phải điểm TOEIC."
+ },
+ "weeklyTemplate": [
+  {
+   "day": "Thứ 2",
+   "time": "21:15–22:15",
+   "minutes": 60,
+   "title": "Nghe và từ vựng",
+   "blocks": [
+    "10 phút: ôn từ đến hạn",
+    "10 phút: 5 từ mới",
+    "30 phút: bài nghe của tuần",
+    "10 phút: nghe lại câu sai, chép chính tả 3 câu"
+   ]
+  },
+  {
+   "day": "Thứ 3",
+   "time": "12:30–12:50",
+   "minutes": 20,
+   "title": "Học ngắn",
+   "blocks": [
+    "5 từ mới",
+    "Ôn từ đến hạn",
+    "5 câu Part 2"
+   ]
+  },
+  {
+   "day": "Thứ 4",
+   "time": "21:15–22:15",
+   "minutes": 60,
+   "title": "Ngữ pháp và đọc",
+   "blocks": [
+    "20 phút: chủ điểm ngữ pháp của tuần",
+    "15 phút: 15 câu Part 5",
+    "20 phút: Part 6 hoặc Part 7",
+    "5 phút: ghi sổ lỗi"
+   ]
+  },
+  {
+   "day": "Thứ 5",
+   "time": "12:30–12:50",
+   "minutes": 20,
+   "title": "Học ngắn",
+   "blocks": [
+    "5 từ mới",
+    "Ôn từ đến hạn",
+    "5 câu Part 5"
+   ]
+  },
+  {
+   "day": "Thứ 6",
+   "time": "21:15–22:15",
+   "minutes": 60,
+   "title": "Nói và viết",
+   "blocks": [
+    "5 phút: mẫu câu của tuần",
+    "25 phút: bài nói, ghi âm 2 lượt",
+    "25 phút: bài viết",
+    "5 phút: ghi lỗi"
+   ]
+  },
+  {
+   "day": "Thứ 7",
+   "time": "21:15–22:15",
+   "minutes": 60,
+   "title": "Luyện tổng hợp",
+   "blocks": [
+    "30 phút: đề nhỏ 25 câu Nghe–Đọc có bấm giờ",
+    "20 phút: chữa bài và sổ lỗi",
+    "10 phút: nói lại bài thứ 6"
+   ]
+  },
+  {
+   "day": "Chủ nhật",
+   "time": "12:30–12:50",
+   "minutes": 20,
+   "title": "Kiểm tra tuần",
+   "blocks": [
+    "15 câu: 10 từ vựng, 5 ngữ pháp của tuần",
+    "Xem tiến độ"
+   ]
+  }
+ ],
+ "weeklyTemplatePhase4": [
+  {
+   "day": "Thứ 2",
+   "time": "21:15–22:15",
+   "minutes": 60,
+   "title": "Nói",
+   "blocks": [
+    "Bài nói của tuần, ghi âm 2 lượt",
+    "Nghe lại và sửa"
+   ]
+  },
+  {
+   "day": "Thứ 3",
+   "time": "12:30–12:50",
+   "minutes": 20,
+   "title": "Học ngắn",
+   "blocks": [
+    "Ôn từ đến hạn",
+    "Đọc to 1 đoạn"
+   ]
+  },
+  {
+   "day": "Thứ 4",
+   "time": "21:15–22:15",
+   "minutes": 60,
+   "title": "Viết",
+   "blocks": [
+    "Bài viết của tuần có bấm giờ",
+    "Chữa bài"
+   ]
+  },
+  {
+   "day": "Thứ 5",
+   "time": "12:30–12:50",
+   "minutes": 20,
+   "title": "Học ngắn",
+   "blocks": [
+    "Ôn từ đến hạn",
+    "Trả lời 3 câu hỏi dạng 5–7"
+   ]
+  },
+  {
+   "day": "Thứ 6",
+   "time": "21:15–22:15",
+   "minutes": 60,
+   "title": "Nói",
+   "blocks": [
+    "Đề mới cùng dạng trong tuần",
+    "So với bản ghi thứ 2"
+   ]
+  },
+  {
+   "day": "Thứ 7",
+   "time": "21:15–22:15",
+   "minutes": 60,
+   "title": "Viết",
+   "blocks": [
+    "Đề mới cùng dạng trong tuần",
+    "Chữa bài"
+   ]
+  },
+  {
+   "day": "Chủ nhật",
+   "time": "12:30–12:50",
+   "minutes": 20,
+   "title": "Nhìn lại",
+   "blocks": [
+    "Chấm theo tiêu chí",
+    "Chọn 2 lỗi để sửa tuần sau"
+   ]
+  }
+ ],
+ "milestones": [
+  {
+   "afterWeek": 8,
+   "name": "Kiểm tra mốc 1",
+   "questions": 50,
+   "content": "25 câu Part 1–2, 25 câu Part 5–6; Nói câu 1–7, Viết câu 1–5",
+   "passRate": 0.6,
+   "ifFail": "Học lại 2 chủ điểm yếu nhất trong 1 tuần"
+  },
+  {
+   "afterWeek": 18,
+   "name": "Kiểm tra mốc 2",
+   "questions": 100,
+   "content": "50 câu nghe, 50 câu đọc; đủ 11 câu Nói, 1 email và 1 bài luận",
+   "passRate": 0.6,
+   "ifFail": "Thêm 1 tuần luyện Part có tỉ lệ đúng thấp nhất"
+  },
+  {
+   "afterWeek": 23,
+   "name": "Đề đầy đủ 3",
+   "questions": 200,
+   "content": "Đủ 7 Part",
+   "passRate": 0.65,
+   "ifFail": "Lùi ngày thi Nghe–Đọc 3–4 tuần, luyện thêm 1–2 đề"
+  },
+  {
+   "afterWeek": 27,
+   "name": "Đề Nói–Viết đầy đủ",
+   "questions": 19,
+   "content": "11 câu Nói, 8 câu Viết",
+   "passRate": 0.65,
+   "ifFail": "Lùi ngày thi Nói–Viết 2–3 tuần"
+  }
+ ],
+ "weeks": [
+  {
+   "week": 1,
+   "phase": 1,
+   "phaseName": "Xây nền",
+   "grammar": {
+    "topic": "Từ loại và khung câu",
+    "points": [
+     "Câu tiếng Anh cần chủ ngữ + động từ chính",
+     "Đuôi danh từ: -tion, -ment, -ness, -ity; tính từ: -ful, -ive, -able; trạng từ: -ly",
+     "Vị trí: tính từ đứng trước danh từ, trạng từ bổ nghĩa cho động từ"
+    ],
+    "example": "The manager gave a clear explanation.",
+    "trap": "Không phải từ nào có đuôi -ly cũng là trạng từ: friendly, costly, timely là tính từ."
+   },
+   "listening": "Part 1: tranh có người (động tác, vị trí)",
+   "reading": "Part 5: chọn từ loại",
+   "vocabTopic": "Văn phòng",
+   "milestone": "",
+   "vocab": [
+    {
+     "id": "w01-01",
+     "word": "office supplies",
+     "type": "n",
+     "meaning": "văn phòng phẩm",
+     "example": "order office supplies"
+    },
+    {
+     "id": "w01-02",
+     "word": "colleague",
+     "type": "n",
+     "meaning": "đồng nghiệp",
+     "example": "work with a colleague"
+    },
+    {
+     "id": "w01-03",
+     "word": "department",
+     "type": "n",
+     "meaning": "phòng ban",
+     "example": "the sales department"
+    },
+    {
+     "id": "w01-04",
+     "word": "document",
+     "type": "n",
+     "meaning": "tài liệu",
+     "example": "sign a document"
+    },
+    {
+     "id": "w01-05",
+     "word": "file",
+     "type": "v",
+     "meaning": "lưu hồ sơ; nộp (đơn)",
+     "example": "file a report"
+    },
+    {
+     "id": "w01-06",
+     "word": "photocopier",
+     "type": "n",
+     "meaning": "máy photocopy",
+     "example": "repair the photocopier"
+    },
+    {
+     "id": "w01-07",
+     "word": "attach",
+     "type": "v",
+     "meaning": "đính kèm",
+     "example": "attach a file"
+    },
+    {
+     "id": "w01-08",
+     "word": "submit",
+     "type": "v",
+     "meaning": "nộp",
+     "example": "submit an application"
+    },
+    {
+     "id": "w01-09",
+     "word": "assign",
+     "type": "v",
+     "meaning": "phân công",
+     "example": "assign a task to someone"
+    },
+    {
+     "id": "w01-10",
+     "word": "deadline",
+     "type": "n",
+     "meaning": "hạn chót",
+     "example": "meet a deadline"
+    },
+    {
+     "id": "w01-11",
+     "word": "available",
+     "type": "adj",
+     "meaning": "có sẵn; rảnh",
+     "example": "be available on Monday"
+    },
+    {
+     "id": "w01-12",
+     "word": "responsible",
+     "type": "adj",
+     "meaning": "chịu trách nhiệm",
+     "example": "be responsible for sales"
+    },
+    {
+     "id": "w01-13",
+     "word": "task",
+     "type": "n",
+     "meaning": "nhiệm vụ",
+     "example": "complete a task"
+    },
+    {
+     "id": "w01-14",
+     "word": "headquarters",
+     "type": "n",
+     "meaning": "trụ sở chính",
+     "example": "visit the headquarters"
+    },
+    {
+     "id": "w01-15",
+     "word": "organize",
+     "type": "v",
+     "meaning": "sắp xếp, tổ chức",
+     "example": "organize the files"
+    }
+   ],
+   "speaking": {
+    "task": "Nói 1–2: đọc to",
+    "focus": "Âm cuối -s, -t, -d, -k",
+    "prompt": "Welcome to Green Street Market. Our store sells fresh fruits, vegetables, and baked goods."
+   },
+   "writing": {
+    "task": "Viết 1–5: câu theo tranh",
+    "focus": "Câu đủ chủ ngữ, động từ, tân ngữ",
+    "prompt": "Tranh: một phụ nữ ngồi ở bàn làm việc, đang gõ máy tính. Từ bắt buộc: woman / type"
+   },
+   "phrases": [
+    "There is a ... in the picture.",
+    "The woman is typing on a laptop."
+   ]
+  },
+  {
+   "week": 2,
+   "phase": 1,
+   "phaseName": "Xây nền",
+   "grammar": {
+    "topic": "Danh từ, mạo từ, lượng từ",
+    "points": [
+     "Đếm được và không đếm được: equipment, information, furniture, advice không thêm -s",
+     "a/an cho lần đầu nhắc đến, the cho thứ đã xác định",
+     "many/few + danh từ số nhiều; much/little + không đếm được; each/every + số ít"
+    ],
+    "example": "We bought new equipment for each branch.",
+    "trap": "equipments và informations luôn sai."
+   },
+   "listening": "Part 1: tranh đồ vật, phong cảnh",
+   "reading": "Part 5: danh từ và lượng từ",
+   "vocabTopic": "Thiết bị và đồ gia dụng",
+   "milestone": "",
+   "vocab": [
+    {
+     "id": "w02-01",
+     "word": "appliance",
+     "type": "n",
+     "meaning": "thiết bị gia dụng",
+     "example": "a kitchen appliance"
+    },
+    {
+     "id": "w02-02",
+     "word": "equipment",
+     "type": "n",
+     "meaning": "thiết bị (không đếm được)",
+     "example": "install new equipment"
+    },
+    {
+     "id": "w02-03",
+     "word": "device",
+     "type": "n",
+     "meaning": "thiết bị nhỏ",
+     "example": "a mobile device"
+    },
+    {
+     "id": "w02-04",
+     "word": "refrigerator",
+     "type": "n",
+     "meaning": "tủ lạnh",
+     "example": "a two-door refrigerator"
+    },
+    {
+     "id": "w02-05",
+     "word": "washing machine",
+     "type": "n",
+     "meaning": "máy giặt",
+     "example": "load the washing machine"
+    },
+    {
+     "id": "w02-06",
+     "word": "furniture",
+     "type": "n",
+     "meaning": "nội thất (không đếm được)",
+     "example": "office furniture"
+    },
+    {
+     "id": "w02-07",
+     "word": "feature",
+     "type": "n",
+     "meaning": "tính năng",
+     "example": "a safety feature"
+    },
+    {
+     "id": "w02-08",
+     "word": "manual",
+     "type": "n",
+     "meaning": "sách hướng dẫn",
+     "example": "read the user manual"
+    },
+    {
+     "id": "w02-09",
+     "word": "install",
+     "type": "v",
+     "meaning": "lắp đặt",
+     "example": "install an air conditioner"
+    },
+    {
+     "id": "w02-10",
+     "word": "repair",
+     "type": "v",
+     "meaning": "sửa chữa",
+     "example": "repair a device"
+    },
+    {
+     "id": "w02-11",
+     "word": "replace",
+     "type": "v",
+     "meaning": "thay thế",
+     "example": "replace the battery"
+    },
+    {
+     "id": "w02-12",
+     "word": "warranty",
+     "type": "n",
+     "meaning": "bảo hành",
+     "example": "a two-year warranty"
+    },
+    {
+     "id": "w02-13",
+     "word": "defective",
+     "type": "adj",
+     "meaning": "bị lỗi",
+     "example": "a defective product"
+    },
+    {
+     "id": "w02-14",
+     "word": "maintenance",
+     "type": "n",
+     "meaning": "bảo trì",
+     "example": "regular maintenance"
+    },
+    {
+     "id": "w02-15",
+     "word": "brand-new",
+     "type": "adj",
+     "meaning": "mới tinh",
+     "example": "a brand-new model"
+    }
+   ],
+   "speaking": {
+    "task": "Nói 1–2: đọc to",
+    "focus": "Trọng âm từ 2–3 âm tiết: apPLIance, eQUIPment",
+    "prompt": "Our new appliance center offers refrigerators, washing machines, and air conditioners at affordable prices."
+   },
+   "writing": {
+    "task": "Viết 1–5: câu theo tranh",
+    "focus": "Số ít, số nhiều và mạo từ",
+    "prompt": "Tranh: nhiều chiếc ghế xếp quanh một cái bàn. Từ bắt buộc: chair / around"
+   },
+   "phrases": [
+    "There are several ... around ...",
+    "A row of ... is next to ..."
+   ]
+  },
+  {
+   "week": 3,
+   "phase": 1,
+   "phaseName": "Xây nền",
+   "grammar": {
+    "topic": "Hiện tại đơn và hiện tại tiếp diễn",
+    "points": [
+     "Hiện tại đơn: thói quen, lịch trình cố định",
+     "Hiện tại tiếp diễn: việc đang xảy ra, kế hoạch gần",
+     "Dấu hiệu: every, usually, always / now, currently, at the moment"
+    ],
+    "example": "The store opens at 7:30, but we are currently renovating it.",
+    "trap": "know, need, own, belong hầu như không dùng thì tiếp diễn."
+   },
+   "listening": "Part 2: câu hỏi Who, Where, When",
+   "reading": "Part 5: chia thì hiện tại",
+   "vocabTopic": "Mua sắm và bán lẻ",
+   "milestone": "",
+   "vocab": [
+    {
+     "id": "w03-01",
+     "word": "purchase",
+     "type": "v/n",
+     "meaning": "mua; món hàng đã mua",
+     "example": "make a purchase"
+    },
+    {
+     "id": "w03-02",
+     "word": "customer",
+     "type": "n",
+     "meaning": "khách hàng",
+     "example": "serve a customer"
+    },
+    {
+     "id": "w03-03",
+     "word": "discount",
+     "type": "n",
+     "meaning": "giảm giá",
+     "example": "a 20 percent discount"
+    },
+    {
+     "id": "w03-04",
+     "word": "receipt",
+     "type": "n",
+     "meaning": "hoá đơn, biên nhận",
+     "example": "keep your receipt"
+    },
+    {
+     "id": "w03-05",
+     "word": "refund",
+     "type": "n/v",
+     "meaning": "hoàn tiền",
+     "example": "request a full refund"
+    },
+    {
+     "id": "w03-06",
+     "word": "exchange",
+     "type": "v/n",
+     "meaning": "đổi hàng",
+     "example": "exchange an item"
+    },
+    {
+     "id": "w03-07",
+     "word": "in stock",
+     "type": "phr",
+     "meaning": "còn hàng",
+     "example": "The item is in stock."
+    },
+    {
+     "id": "w03-08",
+     "word": "out of stock",
+     "type": "phr",
+     "meaning": "hết hàng",
+     "example": "be temporarily out of stock"
+    },
+    {
+     "id": "w03-09",
+     "word": "price tag",
+     "type": "n",
+     "meaning": "thẻ giá",
+     "example": "check the price tag"
+    },
+    {
+     "id": "w03-10",
+     "word": "display",
+     "type": "n/v",
+     "meaning": "trưng bày",
+     "example": "a window display"
+    },
+    {
+     "id": "w03-11",
+     "word": "cashier",
+     "type": "n",
+     "meaning": "thu ngân",
+     "example": "pay the cashier"
+    },
+    {
+     "id": "w03-12",
+     "word": "bargain",
+     "type": "n",
+     "meaning": "món hời",
+     "example": "find a bargain"
+    },
+    {
+     "id": "w03-13",
+     "word": "affordable",
+     "type": "adj",
+     "meaning": "giá phải chăng",
+     "example": "affordable prices"
+    },
+    {
+     "id": "w03-14",
+     "word": "retail",
+     "type": "n",
+     "meaning": "bán lẻ",
+     "example": "a retail store"
+    },
+    {
+     "id": "w03-15",
+     "word": "merchandise",
+     "type": "n",
+     "meaning": "hàng hoá (không đếm được)",
+     "example": "display merchandise"
+    }
+   ],
+   "speaking": {
+    "task": "Nói 3–4: tả tranh",
+    "focus": "Mở đầu: nơi chốn và người trong tranh",
+    "prompt": "Tả một tấm ảnh chụp trong cửa hàng: có nhân viên, khách và kệ hàng."
+   },
+   "writing": {
+    "task": "Viết 1–5: câu theo tranh",
+    "focus": "Hiện tại tiếp diễn",
+    "prompt": "Tranh: khách đang trả tiền cho thu ngân. Từ bắt buộc: customer / pay"
+   },
+   "phrases": [
+    "This picture was taken in a store.",
+    "In the foreground, I can see ...",
+    "The man is holding ..."
+   ]
+  },
+  {
+   "week": 4,
+   "phase": 1,
+   "phaseName": "Xây nền",
+   "grammar": {
+    "topic": "Quá khứ đơn và hiện tại hoàn thành",
+    "points": [
+     "Quá khứ đơn: thời điểm đã rõ (yesterday, last week, in 2024)",
+     "Hiện tại hoàn thành: kéo dài đến hiện tại (since, for, already, yet, recently)",
+     "since + mốc thời gian, for + khoảng thời gian"
+    ],
+    "example": "We have sold this model since 2023.",
+    "trap": "Thấy last/ago thì không dùng have + V3."
+   },
+   "listening": "Part 2: câu hỏi What, Why, How",
+   "reading": "Part 5: quá khứ và hoàn thành",
+   "vocabTopic": "Giao hàng và kho",
+   "milestone": "",
+   "vocab": [
+    {
+     "id": "w04-01",
+     "word": "delivery",
+     "type": "n",
+     "meaning": "việc giao hàng",
+     "example": "free delivery"
+    },
+    {
+     "id": "w04-02",
+     "word": "shipment",
+     "type": "n",
+     "meaning": "lô hàng",
+     "example": "track a shipment"
+    },
+    {
+     "id": "w04-03",
+     "word": "warehouse",
+     "type": "n",
+     "meaning": "kho",
+     "example": "store goods in a warehouse"
+    },
+    {
+     "id": "w04-04",
+     "word": "package",
+     "type": "n",
+     "meaning": "gói hàng",
+     "example": "wrap a package"
+    },
+    {
+     "id": "w04-05",
+     "word": "courier",
+     "type": "n",
+     "meaning": "người/hãng giao hàng",
+     "example": "send it by courier"
+    },
+    {
+     "id": "w04-06",
+     "word": "supplier",
+     "type": "n",
+     "meaning": "nhà cung cấp",
+     "example": "contact the supplier"
+    },
+    {
+     "id": "w04-07",
+     "word": "inventory",
+     "type": "n",
+     "meaning": "hàng tồn; việc kiểm kho",
+     "example": "take inventory"
+    },
+    {
+     "id": "w04-08",
+     "word": "load",
+     "type": "v",
+     "meaning": "chất hàng",
+     "example": "load the truck"
+    },
+    {
+     "id": "w04-09",
+     "word": "delay",
+     "type": "n/v",
+     "meaning": "sự chậm trễ",
+     "example": "a shipping delay"
+    },
+    {
+     "id": "w04-10",
+     "word": "fragile",
+     "type": "adj",
+     "meaning": "dễ vỡ",
+     "example": "a fragile item"
+    },
+    {
+     "id": "w04-11",
+     "word": "track",
+     "type": "v",
+     "meaning": "theo dõi",
+     "example": "track an order"
+    },
+    {
+     "id": "w04-12",
+     "word": "invoice",
+     "type": "n",
+     "meaning": "hoá đơn yêu cầu thanh toán",
+     "example": "send an invoice"
+    },
+    {
+     "id": "w04-13",
+     "word": "quantity",
+     "type": "n",
+     "meaning": "số lượng",
+     "example": "order in large quantities"
+    },
+    {
+     "id": "w04-14",
+     "word": "damaged",
+     "type": "adj",
+     "meaning": "bị hư hại",
+     "example": "a damaged box"
+    },
+    {
+     "id": "w04-15",
+     "word": "on time",
+     "type": "phr",
+     "meaning": "đúng giờ",
+     "example": "arrive on time"
+    }
+   ],
+   "speaking": {
+    "task": "Nói 3–4: tả tranh",
+    "focus": "Thứ tự: toàn cảnh, người chính, hậu cảnh",
+    "prompt": "Tả một tấm ảnh chụp kho hàng: có xe nâng, thùng hàng và hai công nhân."
+   },
+   "writing": {
+    "task": "Viết 1–5: câu theo tranh",
+    "focus": "Giới từ vị trí",
+    "prompt": "Tranh: thùng hàng xếp cạnh một chiếc xe tải. Từ bắt buộc: box / next to"
+   },
+   "phrases": [
+    "In the background, there are ...",
+    "On the left side, ...",
+    "It looks like they are ..."
+   ]
+  },
+  {
+   "week": 5,
+   "phase": 1,
+   "phaseName": "Xây nền",
+   "grammar": {
+    "topic": "Tương lai và động từ khuyết thiếu",
+    "points": [
+     "will: quyết định lúc nói, dự đoán; be going to: kế hoạch",
+     "must/have to, should, can/could, may/might + V nguyên mẫu",
+     "Mệnh đề when/before/after/until nói về tương lai dùng hiện tại đơn"
+    ],
+    "example": "I will call you when the goods arrive.",
+    "trap": "Không viết when the goods will arrive."
+   },
+   "listening": "Part 2: câu hỏi Yes/No và câu hỏi đuôi",
+   "reading": "Part 5: thì tương lai, modal",
+   "vocabTopic": "Cuộc họp và lịch hẹn",
+   "milestone": "",
+   "vocab": [
+    {
+     "id": "w05-01",
+     "word": "appointment",
+     "type": "n",
+     "meaning": "cuộc hẹn",
+     "example": "make an appointment"
+    },
+    {
+     "id": "w05-02",
+     "word": "schedule",
+     "type": "n/v",
+     "meaning": "lịch trình; lên lịch",
+     "example": "a busy schedule"
+    },
+    {
+     "id": "w05-03",
+     "word": "postpone",
+     "type": "v",
+     "meaning": "hoãn lại",
+     "example": "postpone a meeting"
+    },
+    {
+     "id": "w05-04",
+     "word": "cancel",
+     "type": "v",
+     "meaning": "huỷ",
+     "example": "cancel a reservation"
+    },
+    {
+     "id": "w05-05",
+     "word": "attend",
+     "type": "v",
+     "meaning": "tham dự",
+     "example": "attend a conference"
+    },
+    {
+     "id": "w05-06",
+     "word": "agenda",
+     "type": "n",
+     "meaning": "chương trình họp",
+     "example": "the meeting agenda"
+    },
+    {
+     "id": "w05-07",
+     "word": "conference room",
+     "type": "n",
+     "meaning": "phòng họp",
+     "example": "book the conference room"
+    },
+    {
+     "id": "w05-08",
+     "word": "participant",
+     "type": "n",
+     "meaning": "người tham gia",
+     "example": "welcome the participants"
+    },
+    {
+     "id": "w05-09",
+     "word": "presentation",
+     "type": "n",
+     "meaning": "bài thuyết trình",
+     "example": "give a presentation"
+    },
+    {
+     "id": "w05-10",
+     "word": "discuss",
+     "type": "v",
+     "meaning": "thảo luận (không có about)",
+     "example": "discuss the plan"
+    },
+    {
+     "id": "w05-11",
+     "word": "confirm",
+     "type": "v",
+     "meaning": "xác nhận",
+     "example": "confirm an appointment"
+    },
+    {
+     "id": "w05-12",
+     "word": "remind",
+     "type": "v",
+     "meaning": "nhắc nhở",
+     "example": "remind someone to call"
+    },
+    {
+     "id": "w05-13",
+     "word": "convenient",
+     "type": "adj",
+     "meaning": "thuận tiện",
+     "example": "a convenient time"
+    },
+    {
+     "id": "w05-14",
+     "word": "in advance",
+     "type": "phr",
+     "meaning": "trước",
+     "example": "book in advance"
+    },
+    {
+     "id": "w05-15",
+     "word": "minutes",
+     "type": "n",
+     "meaning": "biên bản họp",
+     "example": "take the minutes"
+    }
+   ],
+   "speaking": {
+    "task": "Nói 5–7: trả lời câu hỏi",
+    "focus": "Trả lời ngay, thêm 1 lý do (15 giây)",
+    "prompt": "How often do you have meetings, and how long do they usually last?"
+   },
+   "writing": {
+    "task": "Viết 1–5: câu theo tranh",
+    "focus": "Nối câu bằng because, so",
+    "prompt": "Tranh: mọi người cầm dù ngoài đường. Từ bắt buộc: umbrella / because"
+   },
+   "phrases": [
+    "I usually ... once a week.",
+    "That's because ...",
+    "It takes about ..."
+   ]
+  },
+  {
+   "week": 6,
+   "phase": 1,
+   "phaseName": "Xây nền",
+   "grammar": {
+    "topic": "Giới từ thời gian, nơi chốn và cụm cố định",
+    "points": [
+     "in + tháng/năm, on + ngày/thứ, at + giờ",
+     "by = muộn nhất là; until = kéo dài đến",
+     "Cụm hay gặp: interested in, responsible for, due to, according to, in charge of"
+    ],
+    "example": "Please reply by Friday. The office is open until 6 P.M.",
+    "trap": "by và until đều dịch là 'đến' nhưng không thay nhau được."
+   },
+   "listening": "Part 2: câu hỏi lựa chọn, lời đề nghị",
+   "reading": "Part 5: giới từ; làm quen Part 6",
+   "vocabTopic": "Đi lại và du lịch",
+   "milestone": "",
+   "vocab": [
+    {
+     "id": "w06-01",
+     "word": "itinerary",
+     "type": "n",
+     "meaning": "lịch trình chuyến đi",
+     "example": "a travel itinerary"
+    },
+    {
+     "id": "w06-02",
+     "word": "departure",
+     "type": "n",
+     "meaning": "sự khởi hành",
+     "example": "departure time"
+    },
+    {
+     "id": "w06-03",
+     "word": "arrival",
+     "type": "n",
+     "meaning": "sự đến nơi",
+     "example": "upon arrival"
+    },
+    {
+     "id": "w06-04",
+     "word": "boarding pass",
+     "type": "n",
+     "meaning": "thẻ lên máy bay",
+     "example": "show your boarding pass"
+    },
+    {
+     "id": "w06-05",
+     "word": "luggage",
+     "type": "n",
+     "meaning": "hành lý (không đếm được)",
+     "example": "carry-on luggage"
+    },
+    {
+     "id": "w06-06",
+     "word": "passenger",
+     "type": "n",
+     "meaning": "hành khách",
+     "example": "a bus passenger"
+    },
+    {
+     "id": "w06-07",
+     "word": "fare",
+     "type": "n",
+     "meaning": "tiền vé",
+     "example": "a train fare"
+    },
+    {
+     "id": "w06-08",
+     "word": "destination",
+     "type": "n",
+     "meaning": "điểm đến",
+     "example": "reach your destination"
+    },
+    {
+     "id": "w06-09",
+     "word": "transfer",
+     "type": "v/n",
+     "meaning": "chuyển tuyến; chuyển (tiền)",
+     "example": "transfer to another line"
+    },
+    {
+     "id": "w06-10",
+     "word": "commute",
+     "type": "v/n",
+     "meaning": "đi làm hằng ngày",
+     "example": "commute by motorbike"
+    },
+    {
+     "id": "w06-11",
+     "word": "vehicle",
+     "type": "n",
+     "meaning": "xe cộ",
+     "example": "park a vehicle"
+    },
+    {
+     "id": "w06-12",
+     "word": "traffic",
+     "type": "n",
+     "meaning": "giao thông",
+     "example": "heavy traffic"
+    },
+    {
+     "id": "w06-13",
+     "word": "route",
+     "type": "n",
+     "meaning": "tuyến đường",
+     "example": "take a different route"
+    },
+    {
+     "id": "w06-14",
+     "word": "round trip",
+     "type": "n",
+     "meaning": "chuyến khứ hồi",
+     "example": "a round-trip ticket"
+    },
+    {
+     "id": "w06-15",
+     "word": "depart",
+     "type": "v",
+     "meaning": "khởi hành",
+     "example": "depart from Gate 5"
+    }
+   ],
+   "speaking": {
+    "task": "Nói 5–7: trả lời câu hỏi",
+    "focus": "Trả lời dài 30 giây: ý chính, lý do, ví dụ",
+    "prompt": "How do you usually travel to work? Would you like to change it? Why or why not?"
+   },
+   "writing": {
+    "task": "Viết 1–5: câu theo tranh",
+    "focus": "Nối câu bằng when, while, before",
+    "prompt": "Tranh: hành khách xếp hàng trước khi lên xe buýt. Từ bắt buộc: wait / before"
+   },
+   "phrases": [
+    "I usually go to work by motorbike.",
+    "If I had a choice, I would ...",
+    "For example, ..."
+   ]
+  },
+  {
+   "week": 7,
+   "phase": 1,
+   "phaseName": "Xây nền",
+   "grammar": {
+    "topic": "Đại từ và sở hữu",
+    "points": [
+     "I/me/my/mine/myself: chọn theo vị trí trong câu",
+     "Phản thân: by himself = một mình",
+     "Đại từ phải khớp với danh từ nó thay thế"
+    ],
+    "example": "Ms. Hoa finished the report by herself.",
+    "trap": "Trước danh từ là my/your/their; đứng một mình là mine/yours/theirs."
+   },
+   "listening": "Part 2: câu trả lời gián tiếp (bẫy hay gặp nhất)",
+   "reading": "Part 5: đại từ; Part 6: 1 bài/tuần",
+   "vocabTopic": "Nhà hàng và khách sạn",
+   "milestone": "Tuần nhẹ để ôn lại",
+   "vocab": [
+    {
+     "id": "w07-01",
+     "word": "reservation",
+     "type": "n",
+     "meaning": "đặt chỗ",
+     "example": "make a reservation"
+    },
+    {
+     "id": "w07-02",
+     "word": "accommodation",
+     "type": "n",
+     "meaning": "chỗ ở",
+     "example": "book accommodation"
+    },
+    {
+     "id": "w07-03",
+     "word": "guest",
+     "type": "n",
+     "meaning": "khách",
+     "example": "a hotel guest"
+    },
+    {
+     "id": "w07-04",
+     "word": "check in",
+     "type": "v",
+     "meaning": "nhận phòng",
+     "example": "check in at 2 P.M."
+    },
+    {
+     "id": "w07-05",
+     "word": "front desk",
+     "type": "n",
+     "meaning": "quầy lễ tân",
+     "example": "call the front desk"
+    },
+    {
+     "id": "w07-06",
+     "word": "complimentary",
+     "type": "adj",
+     "meaning": "miễn phí kèm theo",
+     "example": "complimentary breakfast"
+    },
+    {
+     "id": "w07-07",
+     "word": "cuisine",
+     "type": "n",
+     "meaning": "ẩm thực",
+     "example": "local cuisine"
+    },
+    {
+     "id": "w07-08",
+     "word": "beverage",
+     "type": "n",
+     "meaning": "đồ uống",
+     "example": "hot beverages"
+    },
+    {
+     "id": "w07-09",
+     "word": "ingredient",
+     "type": "n",
+     "meaning": "nguyên liệu",
+     "example": "fresh ingredients"
+    },
+    {
+     "id": "w07-10",
+     "word": "serve",
+     "type": "v",
+     "meaning": "phục vụ",
+     "example": "serve lunch"
+    },
+    {
+     "id": "w07-11",
+     "word": "recommend",
+     "type": "v",
+     "meaning": "gợi ý",
+     "example": "recommend a dish"
+    },
+    {
+     "id": "w07-12",
+     "word": "vacancy",
+     "type": "n",
+     "meaning": "phòng trống; vị trí trống",
+     "example": "have no vacancies"
+    },
+    {
+     "id": "w07-13",
+     "word": "amenities",
+     "type": "n",
+     "meaning": "tiện nghi",
+     "example": "hotel amenities"
+    },
+    {
+     "id": "w07-14",
+     "word": "cater",
+     "type": "v",
+     "meaning": "phục vụ tiệc",
+     "example": "cater an event"
+    },
+    {
+     "id": "w07-15",
+     "word": "bill",
+     "type": "n",
+     "meaning": "hoá đơn tính tiền",
+     "example": "pay the bill"
+    }
+   ],
+   "speaking": {
+    "task": "Nói 5–7: ôn nhẹ",
+    "focus": "Đọc to lại các câu mẫu",
+    "prompt": "What is your favorite restaurant? What do you like about it?"
+   },
+   "writing": {
+    "task": "Viết 1–5: ôn nhẹ",
+    "focus": "Viết lại 5 câu đã sai",
+    "prompt": "Chọn 5 câu cũ, viết lại không nhìn bài."
+   },
+   "phrases": [
+    "My favorite place is ...",
+    "What I like most is ..."
+   ]
+  },
+  {
+   "week": 8,
+   "phase": 1,
+   "phaseName": "Xây nền",
+   "grammar": {
+    "topic": "Ôn tập tuần 1–7",
+    "points": [
+     "Làm lại toàn bộ câu sai trong sổ lỗi",
+     "Tự nói lại quy tắc của từng chủ điểm bằng lời của mình"
+    ],
+    "example": "",
+    "trap": ""
+   },
+   "listening": "Ôn Part 1 và Part 2",
+   "reading": "Ôn Part 5, Part 6",
+   "vocabTopic": "Tuyển dụng",
+   "milestone": "Kiểm tra mốc 1",
+   "vocab": [
+    {
+     "id": "w08-01",
+     "word": "applicant",
+     "type": "n",
+     "meaning": "ứng viên",
+     "example": "interview an applicant"
+    },
+    {
+     "id": "w08-02",
+     "word": "résumé",
+     "type": "n",
+     "meaning": "sơ yếu lý lịch",
+     "example": "send your résumé"
+    },
+    {
+     "id": "w08-03",
+     "word": "position",
+     "type": "n",
+     "meaning": "vị trí công việc",
+     "example": "apply for a position"
+    },
+    {
+     "id": "w08-04",
+     "word": "qualification",
+     "type": "n",
+     "meaning": "bằng cấp, năng lực",
+     "example": "meet the qualifications"
+    },
+    {
+     "id": "w08-05",
+     "word": "requirement",
+     "type": "n",
+     "meaning": "yêu cầu",
+     "example": "job requirements"
+    },
+    {
+     "id": "w08-06",
+     "word": "experience",
+     "type": "n",
+     "meaning": "kinh nghiệm",
+     "example": "two years of experience"
+    },
+    {
+     "id": "w08-07",
+     "word": "hire",
+     "type": "v",
+     "meaning": "tuyển",
+     "example": "hire a sales assistant"
+    },
+    {
+     "id": "w08-08",
+     "word": "interview",
+     "type": "n/v",
+     "meaning": "phỏng vấn",
+     "example": "a job interview"
+    },
+    {
+     "id": "w08-09",
+     "word": "candidate",
+     "type": "n",
+     "meaning": "ứng cử viên",
+     "example": "the ideal candidate"
+    },
+    {
+     "id": "w08-10",
+     "word": "reference",
+     "type": "n",
+     "meaning": "người/thư giới thiệu",
+     "example": "provide a reference"
+    },
+    {
+     "id": "w08-11",
+     "word": "opening",
+     "type": "n",
+     "meaning": "vị trí đang tuyển",
+     "example": "a job opening"
+    },
+    {
+     "id": "w08-12",
+     "word": "full-time",
+     "type": "adj",
+     "meaning": "toàn thời gian",
+     "example": "a full-time job"
+    },
+    {
+     "id": "w08-13",
+     "word": "fill out",
+     "type": "v",
+     "meaning": "điền (đơn)",
+     "example": "fill out a form"
+    },
+    {
+     "id": "w08-14",
+     "word": "skilled",
+     "type": "adj",
+     "meaning": "có tay nghề",
+     "example": "a skilled technician"
+    },
+    {
+     "id": "w08-15",
+     "word": "salary",
+     "type": "n",
+     "meaning": "lương",
+     "example": "a monthly salary"
+    }
+   ],
+   "speaking": {
+    "task": "Nói 1–7: kiểm tra mốc 1",
+    "focus": "Làm 1 bài đọc to, 1 bài tả tranh, 3 câu hỏi, có bấm giờ",
+    "prompt": "Imagine a friend is looking for a part-time job. Describe one job you would recommend and explain why."
+   },
+   "writing": {
+    "task": "Viết 1–5: kiểm tra mốc 1",
+    "focus": "5 câu trong 8 phút",
+    "prompt": "Từ bắt buộc: applicant / form; interview / office; hire / because; résumé / read; shake / hand"
+   },
+   "phrases": [
+    "I would recommend ... because ...",
+    "One good thing about it is ..."
+   ]
+  },
+  {
+   "week": 9,
+   "phase": 2,
+   "phaseName": "Luyện từng Part",
+   "grammar": {
+    "topic": "Tính từ, trạng từ và so sánh",
+    "points": [
+     "Sau be/seem/become dùng tính từ",
+     "So sánh hơn: -er/more + than; nhất: the -est/the most",
+     "much, far, even nhấn mạnh so sánh hơn; as + nguyên mẫu + as"
+    ],
+    "example": "This model is much more efficient than the old one.",
+    "trap": "hard = chăm chỉ, hardly = hầu như không; late = muộn, lately = gần đây."
+   },
+   "listening": "Part 3: câu hỏi chủ đề, nơi chốn, nghề nghiệp",
+   "reading": "Part 7: bài đơn ngắn (thông báo, quảng cáo)",
+   "vocabTopic": "Nhân sự và đào tạo",
+   "milestone": "",
+   "vocab": [
+    {
+     "id": "w09-01",
+     "word": "employee",
+     "type": "n",
+     "meaning": "nhân viên",
+     "example": "a new employee"
+    },
+    {
+     "id": "w09-02",
+     "word": "supervisor",
+     "type": "n",
+     "meaning": "người giám sát",
+     "example": "report to a supervisor"
+    },
+    {
+     "id": "w09-03",
+     "word": "training",
+     "type": "n",
+     "meaning": "đào tạo",
+     "example": "a training session"
+    },
+    {
+     "id": "w09-04",
+     "word": "promotion",
+     "type": "n",
+     "meaning": "thăng chức; khuyến mãi",
+     "example": "receive a promotion"
+    },
+    {
+     "id": "w09-05",
+     "word": "performance",
+     "type": "n",
+     "meaning": "hiệu suất",
+     "example": "a performance review"
+    },
+    {
+     "id": "w09-06",
+     "word": "benefit",
+     "type": "n",
+     "meaning": "phúc lợi; lợi ích",
+     "example": "employee benefits"
+    },
+    {
+     "id": "w09-07",
+     "word": "orientation",
+     "type": "n",
+     "meaning": "buổi định hướng",
+     "example": "attend orientation"
+    },
+    {
+     "id": "w09-08",
+     "word": "shift",
+     "type": "n",
+     "meaning": "ca làm",
+     "example": "the night shift"
+    },
+    {
+     "id": "w09-09",
+     "word": "overtime",
+     "type": "n",
+     "meaning": "giờ làm thêm",
+     "example": "work overtime"
+    },
+    {
+     "id": "w09-10",
+     "word": "retire",
+     "type": "v",
+     "meaning": "nghỉ hưu",
+     "example": "retire after 30 years"
+    },
+    {
+     "id": "w09-11",
+     "word": "resign",
+     "type": "v",
+     "meaning": "từ chức",
+     "example": "resign from a position"
+    },
+    {
+     "id": "w09-12",
+     "word": "evaluate",
+     "type": "v",
+     "meaning": "đánh giá",
+     "example": "evaluate performance"
+    },
+    {
+     "id": "w09-13",
+     "word": "encourage",
+     "type": "v",
+     "meaning": "khuyến khích",
+     "example": "encourage staff to apply"
+    },
+    {
+     "id": "w09-14",
+     "word": "productive",
+     "type": "adj",
+     "meaning": "năng suất",
+     "example": "a productive team"
+    },
+    {
+     "id": "w09-15",
+     "word": "replacement",
+     "type": "n",
+     "meaning": "người/vật thay thế",
+     "example": "find a replacement"
+    }
+   ],
+   "speaking": {
+    "task": "Nói 8–10: trả lời theo thông tin",
+    "focus": "Đọc lịch: giờ, địa điểm, giá",
+    "prompt": "Lịch tập huấn: 9:00 Welcome; 10:00 Sales skills (Ms. Grant); 12:00 Lunch; 1:30 Product demo. Phí: $40. Hỏi: What time does the training start, and how much does it cost?"
+   },
+   "writing": {
+    "task": "Viết 6–7: trả lời email",
+    "focus": "Khung email: chào, lý do viết, nội dung, kết",
+    "prompt": "Đồng nghiệp hỏi về buổi đào tạo tuần tới. Trả lời: cho 2 thông tin và hỏi 1 câu."
+   },
+   "phrases": [
+    "The session starts at ... and costs ...",
+    "Thank you for your email.",
+    "I am writing to ..."
+   ]
+  },
+  {
+   "week": 10,
+   "phase": 2,
+   "phaseName": "Luyện từng Part",
+   "grammar": {
+    "topic": "Câu bị động",
+    "points": [
+     "be + V3, chia be theo thì",
+     "Sau modal: must be + V3; hoàn thành: has been + V3",
+     "Không có tân ngữ phía sau thường là dấu hiệu bị động"
+    ],
+    "example": "The order has been shipped.",
+    "trap": "arrive, happen, occur, rise không có dạng bị động."
+   },
+   "listening": "Part 3: câu hỏi chi tiết (giờ, số, lý do)",
+   "reading": "Part 7: email và thư",
+   "vocabTopic": "Sản xuất và chất lượng",
+   "milestone": "",
+   "vocab": [
+    {
+     "id": "w10-01",
+     "word": "factory",
+     "type": "n",
+     "meaning": "nhà máy",
+     "example": "a furniture factory"
+    },
+    {
+     "id": "w10-02",
+     "word": "manufacture",
+     "type": "v",
+     "meaning": "sản xuất",
+     "example": "manufacture car parts"
+    },
+    {
+     "id": "w10-03",
+     "word": "production",
+     "type": "n",
+     "meaning": "sự sản xuất",
+     "example": "increase production"
+    },
+    {
+     "id": "w10-04",
+     "word": "assemble",
+     "type": "v",
+     "meaning": "lắp ráp",
+     "example": "assemble a table"
+    },
+    {
+     "id": "w10-05",
+     "word": "quality control",
+     "type": "n",
+     "meaning": "kiểm soát chất lượng",
+     "example": "the quality control team"
+    },
+    {
+     "id": "w10-06",
+     "word": "inspect",
+     "type": "v",
+     "meaning": "kiểm tra",
+     "example": "inspect the machines"
+    },
+    {
+     "id": "w10-07",
+     "word": "material",
+     "type": "n",
+     "meaning": "vật liệu",
+     "example": "raw materials"
+    },
+    {
+     "id": "w10-08",
+     "word": "efficient",
+     "type": "adj",
+     "meaning": "hiệu quả, ít tốn kém",
+     "example": "an energy-efficient model"
+    },
+    {
+     "id": "w10-09",
+     "word": "capacity",
+     "type": "n",
+     "meaning": "công suất; sức chứa",
+     "example": "at full capacity"
+    },
+    {
+     "id": "w10-10",
+     "word": "machinery",
+     "type": "n",
+     "meaning": "máy móc (không đếm được)",
+     "example": "heavy machinery"
+    },
+    {
+     "id": "w10-11",
+     "word": "standard",
+     "type": "n",
+     "meaning": "tiêu chuẩn",
+     "example": "meet safety standards"
+    },
+    {
+     "id": "w10-12",
+     "word": "output",
+     "type": "n",
+     "meaning": "sản lượng",
+     "example": "daily output"
+    },
+    {
+     "id": "w10-13",
+     "word": "malfunction",
+     "type": "n/v",
+     "meaning": "trục trặc",
+     "example": "an equipment malfunction"
+    },
+    {
+     "id": "w10-14",
+     "word": "shut down",
+     "type": "v",
+     "meaning": "ngừng hoạt động",
+     "example": "shut down the machine"
+    },
+    {
+     "id": "w10-15",
+     "word": "component",
+     "type": "n",
+     "meaning": "linh kiện",
+     "example": "electronic components"
+    }
+   ],
+   "speaking": {
+    "task": "Nói 8–10: trả lời theo thông tin",
+    "focus": "Đính chính lịch sự khi người hỏi nói sai",
+    "prompt": "Dùng lại lịch tuần 9. Hỏi: I heard the product demo is in the morning. Is that right?"
+   },
+   "writing": {
+    "task": "Viết 6–7: trả lời email",
+    "focus": "Giải thích một vấn đề",
+    "prompt": "Khách báo máy nhận được bị trầy. Trả lời: xin lỗi và đưa 2 cách giải quyết."
+   },
+   "phrases": [
+    "Actually, the demo is at 1:30 P.M.",
+    "I'm afraid that's not correct.",
+    "We are sorry to hear that ..."
+   ]
+  },
+  {
+   "week": 11,
+   "phase": 2,
+   "phaseName": "Luyện từng Part",
+   "grammar": {
+    "topic": "Hoà hợp chủ ngữ và động từ",
+    "points": [
+     "Bỏ qua cụm giới từ chen giữa chủ ngữ và động từ",
+     "each, every, everyone + động từ số ít",
+     "The number of + số ít; A number of + số nhiều"
+    ],
+    "example": "The list of new products is on the website.",
+    "trap": "Đừng chia động từ theo danh từ đứng gần nhất."
+   },
+   "listening": "Part 3: câu hỏi What will ... do next?",
+   "reading": "Part 7: tin nhắn và chat",
+   "vocabTopic": "Tài chính và kế toán",
+   "milestone": "",
+   "vocab": [
+    {
+     "id": "w11-01",
+     "word": "budget",
+     "type": "n",
+     "meaning": "ngân sách",
+     "example": "stay within budget"
+    },
+    {
+     "id": "w11-02",
+     "word": "expense",
+     "type": "n",
+     "meaning": "chi phí",
+     "example": "travel expenses"
+    },
+    {
+     "id": "w11-03",
+     "word": "revenue",
+     "type": "n",
+     "meaning": "doanh thu",
+     "example": "annual revenue"
+    },
+    {
+     "id": "w11-04",
+     "word": "profit",
+     "type": "n",
+     "meaning": "lợi nhuận",
+     "example": "make a profit"
+    },
+    {
+     "id": "w11-05",
+     "word": "account",
+     "type": "n",
+     "meaning": "tài khoản; khách hàng",
+     "example": "open an account"
+    },
+    {
+     "id": "w11-06",
+     "word": "payment",
+     "type": "n",
+     "meaning": "khoản thanh toán",
+     "example": "a late payment"
+    },
+    {
+     "id": "w11-07",
+     "word": "estimate",
+     "type": "n/v",
+     "meaning": "báo giá; ước tính",
+     "example": "request an estimate"
+    },
+    {
+     "id": "w11-08",
+     "word": "reimburse",
+     "type": "v",
+     "meaning": "hoàn trả chi phí",
+     "example": "reimburse travel costs"
+    },
+    {
+     "id": "w11-09",
+     "word": "audit",
+     "type": "n/v",
+     "meaning": "kiểm toán",
+     "example": "an annual audit"
+    },
+    {
+     "id": "w11-10",
+     "word": "tax",
+     "type": "n",
+     "meaning": "thuế",
+     "example": "sales tax"
+    },
+    {
+     "id": "w11-11",
+     "word": "due",
+     "type": "adj",
+     "meaning": "đến hạn",
+     "example": "The payment is due today."
+    },
+    {
+     "id": "w11-12",
+     "word": "balance",
+     "type": "n",
+     "meaning": "số dư",
+     "example": "the remaining balance"
+    },
+    {
+     "id": "w11-13",
+     "word": "quarter",
+     "type": "n",
+     "meaning": "quý",
+     "example": "the third quarter"
+    },
+    {
+     "id": "w11-14",
+     "word": "decrease",
+     "type": "v/n",
+     "meaning": "giảm",
+     "example": "a decrease in sales"
+    },
+    {
+     "id": "w11-15",
+     "word": "exceed",
+     "type": "v",
+     "meaning": "vượt quá",
+     "example": "exceed the budget"
+    }
+   ],
+   "speaking": {
+    "task": "Nói 8–10: trả lời theo thông tin",
+    "focus": "Tóm tắt nhiều mục trong 30 giây",
+    "prompt": "Dùng lại lịch tuần 9. Hỏi: I can only come after lunch. What will I miss?"
+   },
+   "writing": {
+    "task": "Viết 6–7: trả lời email",
+    "focus": "Hỏi thông tin lịch sự",
+    "prompt": "Nhà cung cấp gửi báo giá mới. Trả lời: hỏi 3 câu về giá, thời gian giao và bảo hành."
+   },
+   "phrases": [
+    "There will be two sessions. First, ... Then, ...",
+    "Could you please tell me ...?",
+    "I would also like to know ..."
+   ]
+  },
+  {
+   "week": 12,
+   "phase": 2,
+   "phaseName": "Luyện từng Part",
+   "grammar": {
+    "topic": "V-ing và to V",
+    "points": [
+     "Sau giới từ luôn là V-ing",
+     "enjoy, avoid, consider, suggest, finish + V-ing",
+     "decide, plan, hope, agree, offer, would like + to V"
+    ],
+    "example": "We are considering opening a second branch.",
+    "trap": "look forward to + V-ing, vì to ở đây là giới từ."
+   },
+   "listening": "Part 4: thông báo nơi công cộng",
+   "reading": "Part 7: bài viết ngắn",
+   "vocabTopic": "Marketing và quảng cáo",
+   "milestone": "",
+   "vocab": [
+    {
+     "id": "w12-01",
+     "word": "advertisement",
+     "type": "n",
+     "meaning": "quảng cáo",
+     "example": "place an advertisement"
+    },
+    {
+     "id": "w12-02",
+     "word": "campaign",
+     "type": "n",
+     "meaning": "chiến dịch",
+     "example": "launch a campaign"
+    },
+    {
+     "id": "w12-03",
+     "word": "launch",
+     "type": "v/n",
+     "meaning": "ra mắt",
+     "example": "launch a new product"
+    },
+    {
+     "id": "w12-04",
+     "word": "brand",
+     "type": "n",
+     "meaning": "thương hiệu",
+     "example": "a well-known brand"
+    },
+    {
+     "id": "w12-05",
+     "word": "promote",
+     "type": "v",
+     "meaning": "quảng bá; thăng chức",
+     "example": "promote a product"
+    },
+    {
+     "id": "w12-06",
+     "word": "attract",
+     "type": "v",
+     "meaning": "thu hút",
+     "example": "attract customers"
+    },
+    {
+     "id": "w12-07",
+     "word": "target",
+     "type": "n/v",
+     "meaning": "mục tiêu",
+     "example": "the target market"
+    },
+    {
+     "id": "w12-08",
+     "word": "survey",
+     "type": "n",
+     "meaning": "khảo sát",
+     "example": "conduct a survey"
+    },
+    {
+     "id": "w12-09",
+     "word": "consumer",
+     "type": "n",
+     "meaning": "người tiêu dùng",
+     "example": "consumer demand"
+    },
+    {
+     "id": "w12-10",
+     "word": "competitor",
+     "type": "n",
+     "meaning": "đối thủ cạnh tranh",
+     "example": "our main competitor"
+    },
+    {
+     "id": "w12-11",
+     "word": "brochure",
+     "type": "n",
+     "meaning": "tờ quảng cáo gấp",
+     "example": "a product brochure"
+    },
+    {
+     "id": "w12-12",
+     "word": "coupon",
+     "type": "n",
+     "meaning": "phiếu giảm giá",
+     "example": "use a coupon"
+    },
+    {
+     "id": "w12-13",
+     "word": "strategy",
+     "type": "n",
+     "meaning": "chiến lược",
+     "example": "a marketing strategy"
+    },
+    {
+     "id": "w12-14",
+     "word": "feedback",
+     "type": "n",
+     "meaning": "phản hồi (không đếm được)",
+     "example": "customer feedback"
+    },
+    {
+     "id": "w12-15",
+     "word": "demand",
+     "type": "n",
+     "meaning": "nhu cầu",
+     "example": "meet demand"
+    }
+   ],
+   "speaking": {
+    "task": "Nói 8–10: trả lời theo thông tin",
+    "focus": "Đổi ký hiệu thành lời: ngày, giờ, tiền",
+    "prompt": "Tự soạn bảng khuyến mãi 4 món hàng, rồi trả lời 3 câu hỏi về bảng đó."
+   },
+   "writing": {
+    "task": "Viết 6–7: trả lời email",
+    "focus": "Đưa gợi ý",
+    "prompt": "Quản lý muốn tăng lượng khách cuối tuần. Trả lời: đưa 2 gợi ý, mỗi gợi ý 1 lý do."
+   },
+   "phrases": [
+    "It is twenty percent off until ...",
+    "I suggest offering ...",
+    "It might be a good idea to ..."
+   ]
+  },
+  {
+   "week": 13,
+   "phase": 2,
+   "phaseName": "Luyện từng Part",
+   "grammar": {
+    "topic": "Mệnh đề quan hệ",
+    "points": [
+     "who cho người, which cho vật, that cho cả hai",
+     "whose + danh từ: sở hữu",
+     "where = in/at which, when = on/in which"
+    ],
+    "example": "The architect who designed this house lives nearby.",
+    "trap": "Sau dấu phẩy không dùng that."
+   },
+   "listening": "Part 4: tin nhắn thoại",
+   "reading": "Part 7: email có câu hỏi suy luận",
+   "vocabTopic": "Bất động sản và xây dựng",
+   "milestone": "",
+   "vocab": [
+    {
+     "id": "w13-01",
+     "word": "construction",
+     "type": "n",
+     "meaning": "xây dựng",
+     "example": "under construction"
+    },
+    {
+     "id": "w13-02",
+     "word": "architect",
+     "type": "n",
+     "meaning": "kiến trúc sư",
+     "example": "hire an architect"
+    },
+    {
+     "id": "w13-03",
+     "word": "blueprint",
+     "type": "n",
+     "meaning": "bản vẽ thiết kế",
+     "example": "review the blueprints"
+    },
+    {
+     "id": "w13-04",
+     "word": "renovate",
+     "type": "v",
+     "meaning": "cải tạo",
+     "example": "renovate a kitchen"
+    },
+    {
+     "id": "w13-05",
+     "word": "property",
+     "type": "n",
+     "meaning": "bất động sản; tài sản",
+     "example": "commercial property"
+    },
+    {
+     "id": "w13-06",
+     "word": "tenant",
+     "type": "n",
+     "meaning": "người thuê",
+     "example": "a new tenant"
+    },
+    {
+     "id": "w13-07",
+     "word": "landlord",
+     "type": "n",
+     "meaning": "chủ nhà cho thuê",
+     "example": "contact the landlord"
+    },
+    {
+     "id": "w13-08",
+     "word": "lease",
+     "type": "n/v",
+     "meaning": "hợp đồng thuê",
+     "example": "sign a lease"
+    },
+    {
+     "id": "w13-09",
+     "word": "rent",
+     "type": "n/v",
+     "meaning": "tiền thuê; thuê",
+     "example": "pay the rent"
+    },
+    {
+     "id": "w13-10",
+     "word": "contractor",
+     "type": "n",
+     "meaning": "nhà thầu",
+     "example": "a building contractor"
+    },
+    {
+     "id": "w13-11",
+     "word": "permit",
+     "type": "n",
+     "meaning": "giấy phép",
+     "example": "a building permit"
+    },
+    {
+     "id": "w13-12",
+     "word": "floor plan",
+     "type": "n",
+     "meaning": "mặt bằng",
+     "example": "study the floor plan"
+    },
+    {
+     "id": "w13-13",
+     "word": "spacious",
+     "type": "adj",
+     "meaning": "rộng rãi",
+     "example": "a spacious office"
+    },
+    {
+     "id": "w13-14",
+     "word": "residential",
+     "type": "adj",
+     "meaning": "thuộc khu dân cư",
+     "example": "a residential area"
+    },
+    {
+     "id": "w13-15",
+     "word": "relocate",
+     "type": "v",
+     "meaning": "chuyển địa điểm",
+     "example": "relocate to a new building"
+    }
+   ],
+   "speaking": {
+    "task": "Nói 3–4: tả tranh nâng cao",
+    "focus": "Đủ 5–6 câu trong 30 giây",
+    "prompt": "Tả một tấm ảnh công trường: có kiến trúc sư xem bản vẽ và công nhân phía sau."
+   },
+   "writing": {
+    "task": "Viết 6–7: trả lời email",
+    "focus": "Đồng ý hoặc từ chối lịch sự",
+    "prompt": "Người thuê nhà xin dời lịch sửa bếp. Trả lời: từ chối ngày đó, đề nghị 2 ngày khác."
+   },
+   "phrases": [
+    "They seem to be discussing ...",
+    "Unfortunately, we are unable to ...",
+    "Would ... or ... work for you?"
+   ]
+  },
+  {
+   "week": 14,
+   "phase": 2,
+   "phaseName": "Luyện từng Part",
+   "grammar": {
+    "topic": "Liên từ, giới từ và trạng từ nối",
+    "points": [
+     "Liên từ + mệnh đề: although, because, while, unless",
+     "Giới từ + cụm danh từ: despite, because of, during, due to",
+     "Trạng từ nối: however, therefore, in addition (hay có ở Part 6)"
+    ],
+    "example": "Despite the rain, many customers came.",
+    "trap": "although và despite cùng nghĩa nhưng khác cấu trúc phía sau."
+   },
+   "listening": "Part 4: quảng cáo và bản tin",
+   "reading": "Part 6: câu điền từ nối",
+   "vocabTopic": "Dịch vụ khách hàng",
+   "milestone": "",
+   "vocab": [
+    {
+     "id": "w14-01",
+     "word": "complaint",
+     "type": "n",
+     "meaning": "lời phàn nàn",
+     "example": "handle a complaint"
+    },
+    {
+     "id": "w14-02",
+     "word": "inquiry",
+     "type": "n",
+     "meaning": "câu hỏi, yêu cầu thông tin",
+     "example": "respond to an inquiry"
+    },
+    {
+     "id": "w14-03",
+     "word": "representative",
+     "type": "n",
+     "meaning": "nhân viên đại diện",
+     "example": "a customer service representative"
+    },
+    {
+     "id": "w14-04",
+     "word": "assist",
+     "type": "v",
+     "meaning": "hỗ trợ",
+     "example": "assist customers"
+    },
+    {
+     "id": "w14-05",
+     "word": "satisfied",
+     "type": "adj",
+     "meaning": "hài lòng",
+     "example": "satisfied customers"
+    },
+    {
+     "id": "w14-06",
+     "word": "apologize",
+     "type": "v",
+     "meaning": "xin lỗi",
+     "example": "apologize for the delay"
+    },
+    {
+     "id": "w14-07",
+     "word": "inconvenience",
+     "type": "n",
+     "meaning": "sự bất tiện",
+     "example": "We regret the inconvenience."
+    },
+    {
+     "id": "w14-08",
+     "word": "resolve",
+     "type": "v",
+     "meaning": "giải quyết",
+     "example": "resolve an issue"
+    },
+    {
+     "id": "w14-09",
+     "word": "policy",
+     "type": "n",
+     "meaning": "chính sách",
+     "example": "a return policy"
+    },
+    {
+     "id": "w14-10",
+     "word": "compensation",
+     "type": "n",
+     "meaning": "bồi thường",
+     "example": "offer compensation"
+    },
+    {
+     "id": "w14-11",
+     "word": "prompt",
+     "type": "adj",
+     "meaning": "nhanh chóng",
+     "example": "a prompt reply"
+    },
+    {
+     "id": "w14-12",
+     "word": "loyal",
+     "type": "adj",
+     "meaning": "trung thành",
+     "example": "loyal customers"
+    },
+    {
+     "id": "w14-13",
+     "word": "request",
+     "type": "n/v",
+     "meaning": "yêu cầu",
+     "example": "make a request"
+    },
+    {
+     "id": "w14-14",
+     "word": "on hold",
+     "type": "phr",
+     "meaning": "chờ máy; tạm dừng",
+     "example": "put a caller on hold"
+    },
+    {
+     "id": "w14-15",
+     "word": "courteous",
+     "type": "adj",
+     "meaning": "lịch sự",
+     "example": "courteous service"
+    }
+   ],
+   "speaking": {
+    "task": "Nói 5–7: trả lời câu hỏi",
+    "focus": "Tình huống dịch vụ khách hàng",
+    "prompt": "Have you ever had a problem with a product? What did you do?"
+   },
+   "writing": {
+    "task": "Viết 6–7: trả lời email",
+    "focus": "Viết đủ ý trong 10 phút",
+    "prompt": "Khách phàn nàn giao hàng trễ. Trả lời: xin lỗi, nêu lý do, đưa 1 đền bù."
+   },
+   "phrases": [
+    "Last month, I bought ... but ...",
+    "We apologize for the delay.",
+    "To make up for this, we will ..."
+   ]
+  },
+  {
+   "week": 15,
+   "phase": 2,
+   "phaseName": "Luyện từng Part",
+   "grammar": {
+    "topic": "Câu điều kiện",
+    "points": [
+     "Loại 1: If + hiện tại đơn, will + V",
+     "Loại 2: If + quá khứ đơn, would + V",
+     "unless = if not; Should you need help, ... là dạng đảo của loại 1"
+    ],
+    "example": "If you order today, you will receive free delivery.",
+    "trap": "Không dùng will trong mệnh đề if của loại 1."
+   },
+   "listening": "Part 3: hội thoại 3 người, câu hỏi có hình",
+   "reading": "Part 7: đọc biểu mẫu, bảng giá",
+   "vocabTopic": "Công nghệ",
+   "milestone": "",
+   "vocab": [
+    {
+     "id": "w15-01",
+     "word": "software",
+     "type": "n",
+     "meaning": "phần mềm (không đếm được)",
+     "example": "update the software"
+    },
+    {
+     "id": "w15-02",
+     "word": "upgrade",
+     "type": "v/n",
+     "meaning": "nâng cấp",
+     "example": "upgrade the system"
+    },
+    {
+     "id": "w15-03",
+     "word": "password",
+     "type": "n",
+     "meaning": "mật khẩu",
+     "example": "reset your password"
+    },
+    {
+     "id": "w15-04",
+     "word": "technical support",
+     "type": "n",
+     "meaning": "hỗ trợ kỹ thuật",
+     "example": "call technical support"
+    },
+    {
+     "id": "w15-05",
+     "word": "access",
+     "type": "n/v",
+     "meaning": "quyền truy cập",
+     "example": "have access to files"
+    },
+    {
+     "id": "w15-06",
+     "word": "network",
+     "type": "n",
+     "meaning": "mạng",
+     "example": "a wireless network"
+    },
+    {
+     "id": "w15-07",
+     "word": "screen",
+     "type": "n",
+     "meaning": "màn hình",
+     "example": "a cracked screen"
+    },
+    {
+     "id": "w15-08",
+     "word": "data",
+     "type": "n",
+     "meaning": "dữ liệu",
+     "example": "back up your data"
+    },
+    {
+     "id": "w15-09",
+     "word": "compatible",
+     "type": "adj",
+     "meaning": "tương thích",
+     "example": "be compatible with phones"
+    },
+    {
+     "id": "w15-10",
+     "word": "troubleshoot",
+     "type": "v",
+     "meaning": "tìm và xử lý lỗi",
+     "example": "troubleshoot a problem"
+    },
+    {
+     "id": "w15-11",
+     "word": "user-friendly",
+     "type": "adj",
+     "meaning": "dễ dùng",
+     "example": "a user-friendly app"
+    },
+    {
+     "id": "w15-12",
+     "word": "temporarily",
+     "type": "adv",
+     "meaning": "tạm thời",
+     "example": "temporarily unavailable"
+    },
+    {
+     "id": "w15-13",
+     "word": "function",
+     "type": "n/v",
+     "meaning": "chức năng; hoạt động",
+     "example": "function properly"
+    },
+    {
+     "id": "w15-14",
+     "word": "innovative",
+     "type": "adj",
+     "meaning": "đổi mới",
+     "example": "an innovative design"
+    },
+    {
+     "id": "w15-15",
+     "word": "expert",
+     "type": "n",
+     "meaning": "chuyên gia",
+     "example": "a computer expert"
+    }
+   ],
+   "speaking": {
+    "task": "Nói 11: nêu ý kiến",
+    "focus": "Khung: ý kiến, lý do 1, ví dụ, lý do 2, kết",
+    "prompt": "Do you think every employee should learn basic computer skills? Why or why not?"
+   },
+   "writing": {
+    "task": "Viết 8: bài luận",
+    "focus": "Lập dàn ý trong 5 phút",
+    "prompt": "Some people prefer working from home. Others prefer working in an office. Which do you prefer, and why? (chỉ viết dàn ý và mở bài)"
+   },
+   "phrases": [
+    "In my opinion, ...",
+    "There are two reasons for this.",
+    "First of all, ..."
+   ]
+  },
+  {
+   "week": 16,
+   "phase": 2,
+   "phaseName": "Luyện từng Part",
+   "grammar": {
+    "topic": "Phân từ và tính từ -ing/-ed",
+    "points": [
+     "-ing: gây ra cảm xúc; -ed: cảm thấy",
+     "Rút gọn mệnh đề quan hệ: the man standing there, the goods ordered online",
+     "Cụm hay gặp: the attached file, the enclosed form, a leading company"
+    ],
+    "example": "Customers were satisfied with the surprising offer.",
+    "trap": "The results are disappointing, we are disappointed."
+   },
+   "listening": "Part 3–4: câu hỏi hàm ý What does the man mean when he says ...?",
+   "reading": "Part 7: câu hỏi NOT và chèn câu",
+   "vocabTopic": "Sức khoẻ và an toàn",
+   "milestone": "",
+   "vocab": [
+    {
+     "id": "w16-01",
+     "word": "patient",
+     "type": "n",
+     "meaning": "bệnh nhân",
+     "example": "examine a patient"
+    },
+    {
+     "id": "w16-02",
+     "word": "prescription",
+     "type": "n",
+     "meaning": "đơn thuốc",
+     "example": "fill a prescription"
+    },
+    {
+     "id": "w16-03",
+     "word": "pharmacy",
+     "type": "n",
+     "meaning": "nhà thuốc",
+     "example": "a nearby pharmacy"
+    },
+    {
+     "id": "w16-04",
+     "word": "symptom",
+     "type": "n",
+     "meaning": "triệu chứng",
+     "example": "describe your symptoms"
+    },
+    {
+     "id": "w16-05",
+     "word": "treatment",
+     "type": "n",
+     "meaning": "điều trị",
+     "example": "receive treatment"
+    },
+    {
+     "id": "w16-06",
+     "word": "insurance",
+     "type": "n",
+     "meaning": "bảo hiểm",
+     "example": "health insurance"
+    },
+    {
+     "id": "w16-07",
+     "word": "emergency",
+     "type": "n",
+     "meaning": "khẩn cấp",
+     "example": "an emergency exit"
+    },
+    {
+     "id": "w16-08",
+     "word": "safety",
+     "type": "n",
+     "meaning": "an toàn",
+     "example": "safety regulations"
+    },
+    {
+     "id": "w16-09",
+     "word": "protective",
+     "type": "adj",
+     "meaning": "bảo hộ",
+     "example": "protective gear"
+    },
+    {
+     "id": "w16-10",
+     "word": "injury",
+     "type": "n",
+     "meaning": "chấn thương",
+     "example": "prevent injuries"
+    },
+    {
+     "id": "w16-11",
+     "word": "precaution",
+     "type": "n",
+     "meaning": "biện pháp phòng ngừa",
+     "example": "take precautions"
+    },
+    {
+     "id": "w16-12",
+     "word": "hazard",
+     "type": "n",
+     "meaning": "mối nguy",
+     "example": "a fire hazard"
+    },
+    {
+     "id": "w16-13",
+     "word": "regulation",
+     "type": "n",
+     "meaning": "quy định",
+     "example": "follow the regulations"
+    },
+    {
+     "id": "w16-14",
+     "word": "clinic",
+     "type": "n",
+     "meaning": "phòng khám",
+     "example": "a dental clinic"
+    },
+    {
+     "id": "w16-15",
+     "word": "recover",
+     "type": "v",
+     "meaning": "hồi phục",
+     "example": "recover quickly"
+    }
+   ],
+   "speaking": {
+    "task": "Nói 11: nêu ý kiến",
+    "focus": "Thêm ví dụ từ trải nghiệm thật",
+    "prompt": "Is it better to exercise in the morning or in the evening?"
+   },
+   "writing": {
+    "task": "Viết 8: bài luận",
+    "focus": "Một đoạn thân bài: câu chủ đề, giải thích, ví dụ",
+    "prompt": "Đề tuần 15: viết 2 đoạn thân bài."
+   },
+   "phrases": [
+    "For example, when I ...",
+    "As a result, ...",
+    "Another reason is that ..."
+   ]
+  },
+  {
+   "week": 17,
+   "phase": 2,
+   "phaseName": "Luyện từng Part",
+   "grammar": {
+    "topic": "Từ dễ nhầm và cụm từ cố định",
+    "points": [
+     "rise (tự tăng) và raise (nâng cái gì lên)",
+     "borrow (mượn) và lend (cho mượn); say và tell",
+     "make a decision, take a break, conduct a survey, meet a deadline"
+    ],
+    "example": "The company raised its prices, so costs rose.",
+    "trap": "discuss, mention, contact không có giới từ theo sau."
+   },
+   "listening": "Part 4: bài nói có hình",
+   "reading": "Part 7: bài đôi (2 văn bản)",
+   "vocabTopic": "Hợp đồng và đàm phán",
+   "milestone": "",
+   "vocab": [
+    {
+     "id": "w17-01",
+     "word": "contract",
+     "type": "n",
+     "meaning": "hợp đồng",
+     "example": "sign a contract"
+    },
+    {
+     "id": "w17-02",
+     "word": "agreement",
+     "type": "n",
+     "meaning": "thoả thuận",
+     "example": "reach an agreement"
+    },
+    {
+     "id": "w17-03",
+     "word": "negotiate",
+     "type": "v",
+     "meaning": "đàm phán",
+     "example": "negotiate a price"
+    },
+    {
+     "id": "w17-04",
+     "word": "terms",
+     "type": "n",
+     "meaning": "điều khoản",
+     "example": "the terms of the contract"
+    },
+    {
+     "id": "w17-05",
+     "word": "renew",
+     "type": "v",
+     "meaning": "gia hạn",
+     "example": "renew a contract"
+    },
+    {
+     "id": "w17-06",
+     "word": "expire",
+     "type": "v",
+     "meaning": "hết hạn",
+     "example": "The offer expires soon."
+    },
+    {
+     "id": "w17-07",
+     "word": "signature",
+     "type": "n",
+     "meaning": "chữ ký",
+     "example": "require a signature"
+    },
+    {
+     "id": "w17-08",
+     "word": "proposal",
+     "type": "n",
+     "meaning": "bản đề xuất",
+     "example": "submit a proposal"
+    },
+    {
+     "id": "w17-09",
+     "word": "approve",
+     "type": "v",
+     "meaning": "phê duyệt",
+     "example": "approve the request"
+    },
+    {
+     "id": "w17-10",
+     "word": "partnership",
+     "type": "n",
+     "meaning": "quan hệ đối tác",
+     "example": "form a partnership"
+    },
+    {
+     "id": "w17-11",
+     "word": "bid",
+     "type": "n/v",
+     "meaning": "thầu; trả giá",
+     "example": "submit a bid"
+    },
+    {
+     "id": "w17-12",
+     "word": "merger",
+     "type": "n",
+     "meaning": "sáp nhập",
+     "example": "announce a merger"
+    },
+    {
+     "id": "w17-13",
+     "word": "valid",
+     "type": "adj",
+     "meaning": "còn hiệu lực",
+     "example": "valid until December"
+    },
+    {
+     "id": "w17-14",
+     "word": "obligation",
+     "type": "n",
+     "meaning": "nghĩa vụ",
+     "example": "a legal obligation"
+    },
+    {
+     "id": "w17-15",
+     "word": "finalize",
+     "type": "v",
+     "meaning": "chốt lại",
+     "example": "finalize the details"
+    }
+   ],
+   "speaking": {
+    "task": "Nói 11: nêu ý kiến",
+    "focus": "Nói liền 60 giây, không dừng quá 3 giây",
+    "prompt": "Should a small store spend money on online advertising?"
+   },
+   "writing": {
+    "task": "Viết 8: bài luận",
+    "focus": "Kết bài và nối ý",
+    "prompt": "Hoàn thiện bài luận tuần 15, từ 200 từ trở lên."
+   },
+   "phrases": [
+    "On the other hand, ...",
+    "For these reasons, I believe ...",
+    "In conclusion, ..."
+   ]
+  },
+  {
+   "week": 18,
+   "phase": 2,
+   "phaseName": "Luyện từng Part",
+   "grammar": {
+    "topic": "Ôn tập tuần 9–17",
+    "points": [
+     "Lọc sổ lỗi theo chủ điểm, học lại 2 chủ điểm yếu nhất",
+     "Làm Part 5 có bấm giờ: 30 câu trong 12 phút"
+    ],
+    "example": "",
+    "trap": ""
+   },
+   "listening": "Ôn Part 3 và Part 4",
+   "reading": "Ôn Part 7, tập bài ba văn bản",
+   "vocabTopic": "Sự kiện và hội nghị",
+   "milestone": "Kiểm tra mốc 2",
+   "vocab": [
+    {
+     "id": "w18-01",
+     "word": "event",
+     "type": "n",
+     "meaning": "sự kiện",
+     "example": "host an event"
+    },
+    {
+     "id": "w18-02",
+     "word": "venue",
+     "type": "n",
+     "meaning": "địa điểm tổ chức",
+     "example": "choose a venue"
+    },
+    {
+     "id": "w18-03",
+     "word": "register",
+     "type": "v",
+     "meaning": "đăng ký",
+     "example": "register online"
+    },
+    {
+     "id": "w18-04",
+     "word": "registration",
+     "type": "n",
+     "meaning": "việc đăng ký",
+     "example": "the registration fee"
+    },
+    {
+     "id": "w18-05",
+     "word": "exhibition",
+     "type": "n",
+     "meaning": "triển lãm",
+     "example": "an art exhibition"
+    },
+    {
+     "id": "w18-06",
+     "word": "trade show",
+     "type": "n",
+     "meaning": "hội chợ thương mại",
+     "example": "attend a trade show"
+    },
+    {
+     "id": "w18-07",
+     "word": "keynote speaker",
+     "type": "n",
+     "meaning": "diễn giả chính",
+     "example": "introduce the keynote speaker"
+    },
+    {
+     "id": "w18-08",
+     "word": "banquet",
+     "type": "n",
+     "meaning": "tiệc lớn",
+     "example": "an awards banquet"
+    },
+    {
+     "id": "w18-09",
+     "word": "invitation",
+     "type": "n",
+     "meaning": "lời mời",
+     "example": "accept an invitation"
+    },
+    {
+     "id": "w18-10",
+     "word": "sponsor",
+     "type": "n/v",
+     "meaning": "nhà tài trợ; tài trợ",
+     "example": "sponsor a festival"
+    },
+    {
+     "id": "w18-11",
+     "word": "volunteer",
+     "type": "n/v",
+     "meaning": "tình nguyện viên",
+     "example": "volunteer at an event"
+    },
+    {
+     "id": "w18-12",
+     "word": "workshop",
+     "type": "n",
+     "meaning": "buổi thực hành",
+     "example": "lead a workshop"
+    },
+    {
+     "id": "w18-13",
+     "word": "attendance",
+     "type": "n",
+     "meaning": "số người dự",
+     "example": "high attendance"
+    },
+    {
+     "id": "w18-14",
+     "word": "audience",
+     "type": "n",
+     "meaning": "khán giả",
+     "example": "a large audience"
+    },
+    {
+     "id": "w18-15",
+     "word": "award",
+     "type": "n/v",
+     "meaning": "giải thưởng",
+     "example": "win an award"
+    }
+   ],
+   "speaking": {
+    "task": "Nói 1–11: kiểm tra mốc 2",
+    "focus": "Làm đủ 11 câu, bấm giờ và ghi âm",
+    "prompt": "Which is more important when choosing a job: salary or working hours?"
+   },
+   "writing": {
+    "task": "Viết: kiểm tra mốc 2",
+    "focus": "1 email trong 10 phút và 1 bài luận trong 30 phút",
+    "prompt": "Do you agree that companies should hold regular training events for employees? Give reasons and examples."
+   },
+   "phrases": [
+    "I agree that ...",
+    "The main reason is ...",
+    "This is why ..."
+   ]
+  },
+  {
+   "week": 19,
+   "phase": 3,
+   "phaseName": "Luyện đề Nghe–Đọc",
+   "grammar": {
+    "topic": "Vá lỗi theo kết quả đề 1",
+    "points": [
+     "Xếp câu sai theo Part và chủ điểm",
+     "Chọn 2 chủ điểm sai nhiều nhất để học lại"
+    ],
+    "example": "",
+    "trap": ""
+   },
+   "listening": "Nửa đề: Listening 100 câu, 45 phút",
+   "reading": "Nửa đề: Reading 100 câu, 75 phút",
+   "vocabTopic": "Ngân hàng và bảo hiểm",
+   "milestone": "Đề đầy đủ 1",
+   "vocab": [
+    {
+     "id": "w19-01",
+     "word": "loan",
+     "type": "n",
+     "meaning": "khoản vay",
+     "example": "apply for a loan"
+    },
+    {
+     "id": "w19-02",
+     "word": "deposit",
+     "type": "n/v",
+     "meaning": "tiền gửi; đặt cọc",
+     "example": "make a deposit"
+    },
+    {
+     "id": "w19-03",
+     "word": "withdraw",
+     "type": "v",
+     "meaning": "rút tiền",
+     "example": "withdraw cash"
+    },
+    {
+     "id": "w19-04",
+     "word": "interest rate",
+     "type": "n",
+     "meaning": "lãi suất",
+     "example": "a low interest rate"
+    },
+    {
+     "id": "w19-05",
+     "word": "mortgage",
+     "type": "n",
+     "meaning": "vay thế chấp mua nhà",
+     "example": "pay off a mortgage"
+    },
+    {
+     "id": "w19-06",
+     "word": "transaction",
+     "type": "n",
+     "meaning": "giao dịch",
+     "example": "a recent transaction"
+    },
+    {
+     "id": "w19-07",
+     "word": "statement",
+     "type": "n",
+     "meaning": "sao kê",
+     "example": "a bank statement"
+    },
+    {
+     "id": "w19-08",
+     "word": "branch",
+     "type": "n",
+     "meaning": "chi nhánh",
+     "example": "the downtown branch"
+    },
+    {
+     "id": "w19-09",
+     "word": "coverage",
+     "type": "n",
+     "meaning": "phạm vi bảo hiểm",
+     "example": "insurance coverage"
+    },
+    {
+     "id": "w19-10",
+     "word": "claim",
+     "type": "n/v",
+     "meaning": "yêu cầu bồi thường",
+     "example": "file a claim"
+    },
+    {
+     "id": "w19-11",
+     "word": "fee",
+     "type": "n",
+     "meaning": "phí",
+     "example": "a service fee"
+    },
+    {
+     "id": "w19-12",
+     "word": "investment",
+     "type": "n",
+     "meaning": "khoản đầu tư",
+     "example": "a safe investment"
+    },
+    {
+     "id": "w19-13",
+     "word": "owe",
+     "type": "v",
+     "meaning": "nợ",
+     "example": "owe money"
+    },
+    {
+     "id": "w19-14",
+     "word": "credit card",
+     "type": "n",
+     "meaning": "thẻ tín dụng",
+     "example": "pay by credit card"
+    },
+    {
+     "id": "w19-15",
+     "word": "financial",
+     "type": "adj",
+     "meaning": "thuộc tài chính",
+     "example": "financial advice"
+    }
+   ],
+   "speaking": {
+    "task": "Nói 11: nêu ý kiến",
+    "focus": "Chữa lỗi lặp lại trong bài mốc 2",
+    "prompt": "Is it better to save money or to invest it in a business?"
+   },
+   "writing": {
+    "task": "Viết 6–7: trả lời email",
+    "focus": "Giữ nhịp trong tuần làm đề",
+    "prompt": "Ngân hàng hỏi lý do mở tài khoản mới. Trả lời: nêu 2 lý do và hỏi 1 câu."
+   },
+   "phrases": [
+    "Personally, I think ...",
+    "It depends on ..., but ..."
+   ]
+  },
+  {
+   "week": 20,
+   "phase": 3,
+   "phaseName": "Luyện đề Nghe–Đọc",
+   "grammar": {
+    "topic": "Chữa đề 1 và luyện tốc độ",
+    "points": [
+     "Nghe lại từng câu sai, chép chính tả câu chứa đáp án",
+     "Part 5: tối đa 25 giây một câu"
+    ],
+    "example": "",
+    "trap": ""
+   },
+   "listening": "Part 3–4: đọc câu hỏi trước khi nghe",
+   "reading": "Part 7: đọc câu hỏi trước, tìm từ khoá",
+   "vocabTopic": "Tin tức kinh doanh",
+   "milestone": "",
+   "vocab": [
+    {
+     "id": "w20-01",
+     "word": "announce",
+     "type": "v",
+     "meaning": "thông báo",
+     "example": "announce a plan"
+    },
+    {
+     "id": "w20-02",
+     "word": "expand",
+     "type": "v",
+     "meaning": "mở rộng",
+     "example": "expand overseas"
+    },
+    {
+     "id": "w20-03",
+     "word": "acquire",
+     "type": "v",
+     "meaning": "mua lại; có được",
+     "example": "acquire a company"
+    },
+    {
+     "id": "w20-04",
+     "word": "growth",
+     "type": "n",
+     "meaning": "sự tăng trưởng",
+     "example": "steady growth"
+    },
+    {
+     "id": "w20-05",
+     "word": "industry",
+     "type": "n",
+     "meaning": "ngành",
+     "example": "the food industry"
+    },
+    {
+     "id": "w20-06",
+     "word": "economy",
+     "type": "n",
+     "meaning": "nền kinh tế",
+     "example": "the local economy"
+    },
+    {
+     "id": "w20-07",
+     "word": "export",
+     "type": "v/n",
+     "meaning": "xuất khẩu",
+     "example": "export coffee"
+    },
+    {
+     "id": "w20-08",
+     "word": "executive",
+     "type": "n",
+     "meaning": "lãnh đạo cấp cao",
+     "example": "a senior executive"
+    },
+    {
+     "id": "w20-09",
+     "word": "found",
+     "type": "v",
+     "meaning": "thành lập",
+     "example": "The firm was founded in 1998."
+    },
+    {
+     "id": "w20-10",
+     "word": "predict",
+     "type": "v",
+     "meaning": "dự đoán",
+     "example": "predict an increase"
+    },
+    {
+     "id": "w20-11",
+     "word": "trend",
+     "type": "n",
+     "meaning": "xu hướng",
+     "example": "a design trend"
+    },
+    {
+     "id": "w20-12",
+     "word": "significant",
+     "type": "adj",
+     "meaning": "đáng kể",
+     "example": "a significant change"
+    },
+    {
+     "id": "w20-13",
+     "word": "overseas",
+     "type": "adv/adj",
+     "meaning": "ở nước ngoài",
+     "example": "work overseas"
+    },
+    {
+     "id": "w20-14",
+     "word": "spokesperson",
+     "type": "n",
+     "meaning": "người phát ngôn",
+     "example": "a company spokesperson"
+    },
+    {
+     "id": "w20-15",
+     "word": "rapidly",
+     "type": "adv",
+     "meaning": "nhanh chóng",
+     "example": "grow rapidly"
+    }
+   ],
+   "speaking": {
+    "task": "Nói 8–10: trả lời theo thông tin",
+    "focus": "Trả lời ngay sau 3 giây",
+    "prompt": "Tự lấy một lịch sự kiện bất kỳ bằng tiếng Anh, trả lời 3 câu hỏi về giờ, giá và nội dung."
+   },
+   "writing": {
+    "task": "Viết 8: bài luận",
+    "focus": "Viết 30 phút, bấm giờ",
+    "prompt": "Is it better for a company to expand quickly or slowly?"
+   },
+   "phrases": [
+    "According to the schedule, ...",
+    "Let me check that for you."
+   ]
+  },
+  {
+   "week": 21,
+   "phase": 3,
+   "phaseName": "Luyện đề Nghe–Đọc",
+   "grammar": {
+    "topic": "Vá lỗi theo kết quả đề 2",
+    "points": [
+     "So sánh với đề 1: Part nào tăng, Part nào đứng yên",
+     "Học lại chủ điểm vẫn sai ở cả hai đề"
+    ],
+    "example": "",
+    "trap": ""
+   },
+   "listening": "Nửa đề: Listening 100 câu, 45 phút",
+   "reading": "Nửa đề: Reading 100 câu, 75 phút",
+   "vocabTopic": "Môi trường và cộng đồng",
+   "milestone": "Đề đầy đủ 2",
+   "vocab": [
+    {
+     "id": "w21-01",
+     "word": "environment",
+     "type": "n",
+     "meaning": "môi trường",
+     "example": "protect the environment"
+    },
+    {
+     "id": "w21-02",
+     "word": "recycle",
+     "type": "v",
+     "meaning": "tái chế",
+     "example": "recycle paper"
+    },
+    {
+     "id": "w21-03",
+     "word": "energy",
+     "type": "n",
+     "meaning": "năng lượng",
+     "example": "save energy"
+    },
+    {
+     "id": "w21-04",
+     "word": "reduce",
+     "type": "v",
+     "meaning": "giảm",
+     "example": "reduce waste"
+    },
+    {
+     "id": "w21-05",
+     "word": "electricity",
+     "type": "n",
+     "meaning": "điện",
+     "example": "use less electricity"
+    },
+    {
+     "id": "w21-06",
+     "word": "resident",
+     "type": "n",
+     "meaning": "cư dân",
+     "example": "local residents"
+    },
+    {
+     "id": "w21-07",
+     "word": "community",
+     "type": "n",
+     "meaning": "cộng đồng",
+     "example": "the community center"
+    },
+    {
+     "id": "w21-08",
+     "word": "facility",
+     "type": "n",
+     "meaning": "cơ sở vật chất",
+     "example": "a sports facility"
+    },
+    {
+     "id": "w21-09",
+     "word": "resource",
+     "type": "n",
+     "meaning": "nguồn lực; tài nguyên",
+     "example": "natural resources"
+    },
+    {
+     "id": "w21-10",
+     "word": "donate",
+     "type": "v",
+     "meaning": "quyên góp",
+     "example": "donate clothes"
+    },
+    {
+     "id": "w21-11",
+     "word": "charity",
+     "type": "n",
+     "meaning": "từ thiện",
+     "example": "a local charity"
+    },
+    {
+     "id": "w21-12",
+     "word": "council",
+     "type": "n",
+     "meaning": "hội đồng",
+     "example": "the city council"
+    },
+    {
+     "id": "w21-13",
+     "word": "public",
+     "type": "adj",
+     "meaning": "công cộng",
+     "example": "public transportation"
+    },
+    {
+     "id": "w21-14",
+     "word": "pollution",
+     "type": "n",
+     "meaning": "ô nhiễm",
+     "example": "air pollution"
+    },
+    {
+     "id": "w21-15",
+     "word": "sustainable",
+     "type": "adj",
+     "meaning": "bền vững",
+     "example": "sustainable materials"
+    }
+   ],
+   "speaking": {
+    "task": "Nói 3–4: tả tranh",
+    "focus": "Giữ nhịp trong tuần làm đề",
+    "prompt": "Tả một tấm ảnh công viên có người đi xe đạp và ngồi ghế đá."
+   },
+   "writing": {
+    "task": "Viết 1–5: câu theo tranh",
+    "focus": "5 câu trong 8 phút",
+    "prompt": "Từ bắt buộc: recycle / bottle; plant / tree; resident / park; bicycle / path; although / rain"
+   },
+   "phrases": [
+    "People are enjoying ...",
+    "There is a ... surrounded by ..."
+   ]
+  },
+  {
+   "week": 22,
+   "phase": 3,
+   "phaseName": "Luyện đề Nghe–Đọc",
+   "grammar": {
+    "topic": "Chữa đề 2 và nhận ra cách diễn đạt khác",
+    "points": [
+     "Đáp án đúng thường không lặp lại y nguyên từ trong bài",
+     "Mỗi câu Part 7 đã làm: ghi lại 1 cặp từ đồng nghĩa"
+    ],
+    "example": "purchase an appliance = buy a washing machine",
+    "trap": "Đáp án chứa đúng từ vừa nghe thường là bẫy ở Part 2."
+   },
+   "listening": "Part 2 và Part 3: luyện phần yếu",
+   "reading": "Part 7: bài ba văn bản",
+   "vocabTopic": "Cặp từ đồng nghĩa 1",
+   "milestone": "",
+   "vocab": [
+    {
+     "id": "w22-01",
+     "word": "obtain",
+     "type": "v",
+     "meaning": "có được (= get)",
+     "example": "obtain a permit"
+    },
+    {
+     "id": "w22-02",
+     "word": "require",
+     "type": "v",
+     "meaning": "đòi hỏi (= need)",
+     "example": "require experience"
+    },
+    {
+     "id": "w22-03",
+     "word": "provide",
+     "type": "v",
+     "meaning": "cung cấp (= give, offer)",
+     "example": "provide details"
+    },
+    {
+     "id": "w22-04",
+     "word": "contact",
+     "type": "v",
+     "meaning": "liên hệ (= get in touch with)",
+     "example": "contact the office"
+    },
+    {
+     "id": "w22-05",
+     "word": "additional",
+     "type": "adj",
+     "meaning": "thêm (= extra)",
+     "example": "additional information"
+    },
+    {
+     "id": "w22-06",
+     "word": "prior to",
+     "type": "prep",
+     "meaning": "trước (= before)",
+     "example": "prior to departure"
+    },
+    {
+     "id": "w22-07",
+     "word": "approximately",
+     "type": "adv",
+     "meaning": "khoảng (= about)",
+     "example": "approximately 50 people"
+    },
+    {
+     "id": "w22-08",
+     "word": "modify",
+     "type": "v",
+     "meaning": "chỉnh sửa (= change)",
+     "example": "modify an order"
+    },
+    {
+     "id": "w22-09",
+     "word": "conduct",
+     "type": "v",
+     "meaning": "tiến hành (= carry out)",
+     "example": "conduct an interview"
+    },
+    {
+     "id": "w22-10",
+     "word": "delayed",
+     "type": "adj",
+     "meaning": "bị trễ (= late)",
+     "example": "a delayed flight"
+    },
+    {
+     "id": "w22-11",
+     "word": "locate",
+     "type": "v",
+     "meaning": "xác định vị trí (= find)",
+     "example": "locate a file"
+    },
+    {
+     "id": "w22-12",
+     "word": "complete",
+     "type": "v",
+     "meaning": "hoàn thành (= finish)",
+     "example": "complete a form"
+    },
+    {
+     "id": "w22-13",
+     "word": "assistance",
+     "type": "n",
+     "meaning": "sự giúp đỡ (= help)",
+     "example": "ask for assistance"
+    },
+    {
+     "id": "w22-14",
+     "word": "annual",
+     "type": "adj",
+     "meaning": "hằng năm (= yearly)",
+     "example": "the annual meeting"
+    },
+    {
+     "id": "w22-15",
+     "word": "nearby",
+     "type": "adj",
+     "meaning": "gần đó (= close)",
+     "example": "a nearby store"
+    }
+   ],
+   "speaking": {
+    "task": "Nói 5–7: trả lời câu hỏi",
+    "focus": "Dùng từ đồng nghĩa thay vì lặp từ",
+    "prompt": "What do you usually do before making an expensive purchase?"
+   },
+   "writing": {
+    "task": "Viết 6–7: trả lời email",
+    "focus": "Thay từ lặp bằng từ đồng nghĩa",
+    "prompt": "Khách hỏi về lớp hướng dẫn dùng máy. Trả lời: cho 3 thông tin."
+   },
+   "phrases": [
+    "Before I buy something expensive, I compare ...",
+    "We are pleased to inform you that ..."
+   ]
+  },
+  {
+   "week": 23,
+   "phase": 3,
+   "phaseName": "Luyện đề Nghe–Đọc",
+   "grammar": {
+    "topic": "Vá lỗi theo kết quả đề 3",
+    "points": [
+     "Chỉ sửa lỗi lặp lại, không học chủ điểm mới",
+     "Chốt chiến thuật phân bổ thời gian"
+    ],
+    "example": "",
+    "trap": ""
+   },
+   "listening": "Nửa đề: Listening 100 câu, 45 phút",
+   "reading": "Nửa đề: Reading 100 câu, 75 phút",
+   "vocabTopic": "Cặp từ đồng nghĩa 2",
+   "milestone": "Đề đầy đủ 3",
+   "vocab": [
+    {
+     "id": "w23-01",
+     "word": "substitute",
+     "type": "v/n",
+     "meaning": "thay thế (= replace)",
+     "example": "substitute one part for another"
+    },
+    {
+     "id": "w23-02",
+     "word": "distribute",
+     "type": "v",
+     "meaning": "phân phát (= hand out)",
+     "example": "distribute flyers"
+    },
+    {
+     "id": "w23-03",
+     "word": "collaborate",
+     "type": "v",
+     "meaning": "hợp tác (= work together)",
+     "example": "collaborate on a project"
+    },
+    {
+     "id": "w23-04",
+     "word": "enroll",
+     "type": "v",
+     "meaning": "ghi danh (= sign up)",
+     "example": "enroll in a course"
+    },
+    {
+     "id": "w23-05",
+     "word": "vacant",
+     "type": "adj",
+     "meaning": "trống (= empty)",
+     "example": "a vacant apartment"
+    },
+    {
+     "id": "w23-06",
+     "word": "initial",
+     "type": "adj",
+     "meaning": "ban đầu (= first)",
+     "example": "the initial cost"
+    },
+    {
+     "id": "w23-07",
+     "word": "purpose",
+     "type": "n",
+     "meaning": "mục đích (= reason)",
+     "example": "the purpose of the visit"
+    },
+    {
+     "id": "w23-08",
+     "word": "customized",
+     "type": "adj",
+     "meaning": "làm theo yêu cầu (= personalized)",
+     "example": "customized furniture"
+    },
+    {
+     "id": "w23-09",
+     "word": "mandatory",
+     "type": "adj",
+     "meaning": "bắt buộc (= required)",
+     "example": "mandatory training"
+    },
+    {
+     "id": "w23-10",
+     "word": "verify",
+     "type": "v",
+     "meaning": "xác minh (= check)",
+     "example": "verify the address"
+    },
+    {
+     "id": "w23-11",
+     "word": "sufficient",
+     "type": "adj",
+     "meaning": "đủ (= enough)",
+     "example": "sufficient time"
+    },
+    {
+     "id": "w23-12",
+     "word": "extend",
+     "type": "v",
+     "meaning": "kéo dài (= make longer)",
+     "example": "extend the deadline"
+    },
+    {
+     "id": "w23-13",
+     "word": "resume",
+     "type": "v",
+     "meaning": "tiếp tục lại (= start again)",
+     "example": "resume service"
+    },
+    {
+     "id": "w23-14",
+     "word": "frequently",
+     "type": "adv",
+     "meaning": "thường xuyên (= often)",
+     "example": "frequently asked questions"
+    },
+    {
+     "id": "w23-15",
+     "word": "seek",
+     "type": "v",
+     "meaning": "tìm kiếm (= look for)",
+     "example": "seek advice"
+    }
+   ],
+   "speaking": {
+    "task": "Nói 11: nêu ý kiến",
+    "focus": "Giữ nhịp trong tuần làm đề",
+    "prompt": "Should training be mandatory for all new employees?"
+   },
+   "writing": {
+    "task": "Viết 8: bài luận",
+    "focus": "Chỉ lập dàn ý cho 2 đề",
+    "prompt": "Đề 1: working alone or in a team. Đề 2: shopping online or in stores."
+   },
+   "phrases": [
+    "I strongly believe that ...",
+    "One disadvantage is ..."
+   ]
+  },
+  {
+   "week": 24,
+   "phase": 3,
+   "phaseName": "Luyện đề Nghe–Đọc",
+   "grammar": {
+    "topic": "Tuần trước ngày thi",
+    "points": [
+     "Không học nội dung mới",
+     "Đọc lại sổ lỗi và 100 từ hay quên nhất"
+    ],
+    "example": "",
+    "trap": ""
+   },
+   "listening": "Nghe nhẹ mỗi ngày 15 phút, không làm đề",
+   "reading": "Part 5: 10 câu mỗi ngày để giữ nhịp",
+   "vocabTopic": "Từ hay gặp trong đề",
+   "milestone": "Ôn nhẹ, đi thi",
+   "vocab": [
+    {
+     "id": "w24-01",
+     "word": "notice",
+     "type": "n/v",
+     "meaning": "thông báo; để ý",
+     "example": "post a notice"
+    },
+    {
+     "id": "w24-02",
+     "word": "memo",
+     "type": "n",
+     "meaning": "thông báo nội bộ",
+     "example": "send a memo"
+    },
+    {
+     "id": "w24-03",
+     "word": "article",
+     "type": "n",
+     "meaning": "bài báo",
+     "example": "read an article"
+    },
+    {
+     "id": "w24-04",
+     "word": "indicate",
+     "type": "v",
+     "meaning": "cho biết",
+     "example": "What is indicated about the store?"
+    },
+    {
+     "id": "w24-05",
+     "word": "imply",
+     "type": "v",
+     "meaning": "ngụ ý",
+     "example": "What does the speaker imply?"
+    },
+    {
+     "id": "w24-06",
+     "word": "intend",
+     "type": "v",
+     "meaning": "dự định",
+     "example": "intend to move"
+    },
+    {
+     "id": "w24-07",
+     "word": "refer to",
+     "type": "v",
+     "meaning": "đề cập; xem",
+     "example": "refer to the chart"
+    },
+    {
+     "id": "w24-08",
+     "word": "include",
+     "type": "v",
+     "meaning": "bao gồm",
+     "example": "include tax"
+    },
+    {
+     "id": "w24-09",
+     "word": "according to",
+     "type": "prep",
+     "meaning": "theo như",
+     "example": "according to the email"
+    },
+    {
+     "id": "w24-10",
+     "word": "mention",
+     "type": "v",
+     "meaning": "nhắc đến",
+     "example": "mention a problem"
+    },
+    {
+     "id": "w24-11",
+     "word": "suggest",
+     "type": "v",
+     "meaning": "gợi ý; cho thấy",
+     "example": "suggest a solution"
+    },
+    {
+     "id": "w24-12",
+     "word": "eligible",
+     "type": "adj",
+     "meaning": "đủ điều kiện",
+     "example": "be eligible for a discount"
+    },
+    {
+     "id": "w24-13",
+     "word": "enclosed",
+     "type": "adj",
+     "meaning": "gửi kèm (thư)",
+     "example": "the enclosed form"
+    },
+    {
+     "id": "w24-14",
+     "word": "upcoming",
+     "type": "adj",
+     "meaning": "sắp tới",
+     "example": "an upcoming event"
+    },
+    {
+     "id": "w24-15",
+     "word": "currently",
+     "type": "adv",
+     "meaning": "hiện tại",
+     "example": "currently unavailable"
+    }
+   ],
+   "speaking": {
+    "task": "Nói 1–2: đọc to",
+    "focus": "Tập nhẹ trong tuần thi Nghe–Đọc",
+    "prompt": "Đọc to một bài nghe cũ, 2 lượt mỗi ngày."
+   },
+   "writing": {
+    "task": "Viết: ôn nhẹ",
+    "focus": "Đọc lại các email đã chữa",
+    "prompt": "Không viết bài mới trong tuần này."
+   },
+   "phrases": [
+    "Ôn lại mẫu câu các tuần trước."
+   ]
+  },
+  {
+   "week": 25,
+   "phase": 4,
+   "phaseName": "Tăng tốc Nói–Viết",
+   "grammar": {
+    "topic": "Sửa lỗi ngữ pháp trong bài nói và bài viết",
+    "points": [],
+    "example": "",
+    "trap": ""
+   },
+   "listening": "Nghe nhẹ để giữ phản xạ",
+   "reading": "Đọc lại email và bài luận mẫu",
+   "vocabTopic": "Ôn từ đến hạn",
+   "milestone": "",
+   "vocab": [],
+   "speaking": {
+    "task": "Nói 1–7: tăng tốc",
+    "focus": "2 lượt đầy đủ câu 1–7, ghi âm và nghe lại",
+    "prompt": "Tell me about a store near your home. How often do you go there? What could be improved?"
+   },
+   "writing": {
+    "task": "Viết 1–5 và 6–7",
+    "focus": "5 câu trong 8 phút, 2 email trong 20 phút",
+    "prompt": "Email 1: xin nghỉ một ngày. Email 2: trả lời khách hỏi về bảo hành."
+   },
+   "phrases": [
+    "One thing that could be improved is ...",
+    "I would like to request ..."
+   ]
+  },
+  {
+   "week": 26,
+   "phase": 4,
+   "phaseName": "Tăng tốc Nói–Viết",
+   "grammar": {
+    "topic": "Sửa lỗi ngữ pháp trong bài nói và bài viết",
+    "points": [],
+    "example": "",
+    "trap": ""
+   },
+   "listening": "Nghe nhẹ để giữ phản xạ",
+   "reading": "Đọc lại email và bài luận mẫu",
+   "vocabTopic": "Ôn từ đến hạn",
+   "milestone": "",
+   "vocab": [],
+   "speaking": {
+    "task": "Nói 8–11: tăng tốc",
+    "focus": "2 lượt câu 8–10, 3 đề câu 11",
+    "prompt": "Is it better to live in a big city or a small town?"
+   },
+   "writing": {
+    "task": "Viết 8: bài luận",
+    "focus": "2 bài trọn vẹn, mỗi bài 30 phút",
+    "prompt": "Do you think technology has made our lives easier? Give reasons and examples."
+   },
+   "phrases": [
+    "Compared with ..., ...",
+    "This shows that ..."
+   ]
+  },
+  {
+   "week": 27,
+   "phase": 4,
+   "phaseName": "Tăng tốc Nói–Viết",
+   "grammar": {
+    "topic": "Sửa lỗi ngữ pháp trong bài nói và bài viết",
+    "points": [],
+    "example": "",
+    "trap": ""
+   },
+   "listening": "Nghe nhẹ để giữ phản xạ",
+   "reading": "Đọc lại email và bài luận mẫu",
+   "vocabTopic": "Ôn từ đến hạn",
+   "milestone": "Đề Nói–Viết đầy đủ",
+   "vocab": [],
+   "speaking": {
+    "task": "Nói: đề đầy đủ",
+    "focus": "11 câu liền, khoảng 20 phút",
+    "prompt": "Dùng đề mẫu ETS hoặc sách luyện thi chính thức."
+   },
+   "writing": {
+    "task": "Viết: đề đầy đủ",
+    "focus": "8 câu liền, 60 phút, gõ trên máy tính",
+    "prompt": "Dùng đề mẫu ETS hoặc sách luyện thi chính thức."
+   },
+   "phrases": [
+    "Xem lại mẫu câu của dạng còn yếu."
+   ]
+  },
+  {
+   "week": 28,
+   "phase": 4,
+   "phaseName": "Tăng tốc Nói–Viết",
+   "grammar": {
+    "topic": "Sửa lỗi ngữ pháp trong bài nói và bài viết",
+    "points": [],
+    "example": "",
+    "trap": ""
+   },
+   "listening": "Nghe nhẹ để giữ phản xạ",
+   "reading": "Đọc lại email và bài luận mẫu",
+   "vocabTopic": "Ôn từ đến hạn",
+   "milestone": "Thi Nói–Viết",
+   "vocab": [],
+   "speaking": {
+    "task": "Nói: tuần trước ngày thi",
+    "focus": "Chỉ sửa 2 lỗi hay lặp lại nhất",
+    "prompt": "Đọc lại khung trả lời câu 8–11, nói mỗi ngày 10 phút."
+   },
+   "writing": {
+    "task": "Viết: tuần trước ngày thi",
+    "focus": "Đọc lại 3 bài luận đã chữa",
+    "prompt": "Tập gõ tiếng Anh trên bàn phím máy tính 10 phút mỗi ngày."
+   },
+   "phrases": [
+    "Ôn khung email và khung bài luận."
+   ]
+  }
+ ],
+ "placementTest": {
+  "title": "Bài test đầu vào",
+  "minutes": 25,
+  "totalQuestions": 30,
+  "note": "Phân nhóm ước lượng, không phải điểm TOEIC quy đổi.",
+  "bands": [
+   {
+    "id": "A",
+    "min": 0,
+    "max": 12,
+    "name": "Nhóm A: cần xây nền",
+    "startWeek": 1,
+    "repeatWeeks": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "totalWeeks": 32,
+    "advice": "Học tuần 1–4 hai lượt rồi mới sang tuần 5. Tổng 32 tuần."
+   },
+   {
+    "id": "B",
+    "min": 13,
+    "max": 21,
+    "name": "Nhóm B: nền tạm ổn",
+    "startWeek": 1,
+    "repeatWeeks": [],
+    "totalWeeks": 28,
+    "advice": "Học đủ 28 tuần theo đúng thứ tự."
+   },
+   {
+    "id": "C",
+    "min": 22,
+    "max": 30,
+    "name": "Nhóm C: nền khá",
+    "startWeek": 9,
+    "repeatWeeks": [],
+    "totalWeeks": 20,
+    "advice": "Nghe–Đọc bắt đầu từ tuần 9, làm bài kiểm tra mốc 1 trước để chắc phần nền. Nói–Viết vẫn học từ bài 1, mỗi tối thứ 6 học 2 bài trong 8 tuần đầu. Tổng 20 tuần.",
+    "doubleSpeakingWritingWeeks": 8
+   }
+  ],
+  "groups": [
+   {
+    "skill": "listening",
+    "part": 2,
+    "instruction": "Nghe câu hỏi và 3 câu trả lời, chọn câu trả lời hợp nhất.",
+    "script": [
+     {
+      "voice": "W",
+      "text": "Where is the new printer?"
+     },
+     {
+      "voice": "M",
+      "text": "A. Next to the window."
+     },
+     {
+      "voice": "M",
+      "text": "B. It prints very fast."
+     },
+     {
+      "voice": "M",
+      "text": "C. Yesterday afternoon."
+     }
+    ],
+    "hideChoices": true,
+    "questions": [
+     {
+      "id": 1,
+      "text": "",
+      "choices": [
+       "Next to the window.",
+       "It prints very fast.",
+       "Yesterday afternoon."
+      ],
+      "answer": "A",
+      "explain": "Where hỏi nơi chốn, nên chọn câu chỉ vị trí. B lặp âm print để gài bẫy.",
+      "tag": "Câu hỏi Where"
+     }
+    ]
+   },
+   {
+    "skill": "listening",
+    "part": 2,
+    "instruction": "Nghe câu hỏi và 3 câu trả lời, chọn câu trả lời hợp nhất.",
+    "script": [
+     {
+      "voice": "M",
+      "text": "When does the store open on Sundays?"
+     },
+     {
+      "voice": "W",
+      "text": "A. Yes, it's open."
+     },
+     {
+      "voice": "W",
+      "text": "B. On the second floor."
+     },
+     {
+      "voice": "W",
+      "text": "C. Not until ten o'clock."
+     }
+    ],
+    "hideChoices": true,
+    "questions": [
+     {
+      "id": 2,
+      "text": "",
+      "choices": [
+       "Yes, it's open.",
+       "On the second floor.",
+       "Not until ten o'clock."
+      ],
+      "answer": "C",
+      "explain": "When hỏi thời gian. Câu hỏi có từ để hỏi (Wh-) không trả lời bằng Yes/No.",
+      "tag": "Câu hỏi When"
+     }
+    ]
+   },
+   {
+    "skill": "listening",
+    "part": 2,
+    "instruction": "Nghe câu hỏi và 3 câu trả lời, chọn câu trả lời hợp nhất.",
+    "script": [
+     {
+      "voice": "W",
+      "text": "Who's going to pick up the clients from the airport?"
+     },
+     {
+      "voice": "M",
+      "text": "A. At the main gate."
+     },
+     {
+      "voice": "M",
+      "text": "B. Mr. Tanaka offered to."
+     },
+     {
+      "voice": "M",
+      "text": "C. About thirty minutes."
+     }
+    ],
+    "hideChoices": true,
+    "questions": [
+     {
+      "id": 3,
+      "text": "",
+      "choices": [
+       "At the main gate.",
+       "Mr. Tanaka offered to.",
+       "About thirty minutes."
+      ],
+      "answer": "B",
+      "explain": "Who hỏi người. 'offered to' nghĩa là ông Tanaka đã nhận việc đó.",
+      "tag": "Câu hỏi Who"
+     }
+    ]
+   },
+   {
+    "skill": "listening",
+    "part": 2,
+    "instruction": "Nghe câu hỏi và 3 câu trả lời, chọn câu trả lời hợp nhất.",
+    "script": [
+     {
+      "voice": "M",
+      "text": "Would you like to meet today or tomorrow?"
+     },
+     {
+      "voice": "W",
+      "text": "A. Yes, I would."
+     },
+     {
+      "voice": "W",
+      "text": "B. The meeting room is small."
+     },
+     {
+      "voice": "W",
+      "text": "C. Tomorrow works better for me."
+     }
+    ],
+    "hideChoices": true,
+    "questions": [
+     {
+      "id": 4,
+      "text": "",
+      "choices": [
+       "Yes, I would.",
+       "The meeting room is small.",
+       "Tomorrow works better for me."
+      ],
+      "answer": "C",
+      "explain": "Câu hỏi lựa chọn (or) cần chọn một bên, không trả lời Yes/No.",
+      "tag": "Câu hỏi lựa chọn"
+     }
+    ]
+   },
+   {
+    "skill": "listening",
+    "part": 2,
+    "instruction": "Nghe câu hỏi và 3 câu trả lời, chọn câu trả lời hợp nhất.",
+    "script": [
+     {
+      "voice": "W",
+      "text": "Hasn't the delivery arrived yet?"
+     },
+     {
+      "voice": "M",
+      "text": "A. There's a small delivery fee."
+     },
+     {
+      "voice": "M",
+      "text": "B. The driver just called. He's running late."
+     },
+     {
+      "voice": "M",
+      "text": "C. To the loading dock."
+     }
+    ],
+    "hideChoices": true,
+    "questions": [
+     {
+      "id": 5,
+      "text": "",
+      "choices": [
+       "There's a small delivery fee.",
+       "The driver just called. He's running late.",
+       "To the loading dock."
+      ],
+      "answer": "B",
+      "explain": "Trả lời gián tiếp: tài xế báo trễ, tức là hàng chưa tới.",
+      "tag": "Trả lời gián tiếp"
+     }
+    ]
+   },
+   {
+    "skill": "listening",
+    "part": 3,
+    "instruction": "Nghe đoạn hội thoại rồi trả lời 3 câu hỏi. Nên đọc câu hỏi trước khi nghe.",
+    "script": [
+     {
+      "voice": "W",
+      "text": "Hi, this is Linda Park from Greenfield Dental Clinic. I ordered two desks from your store last week, but only one was delivered this morning."
+     },
+     {
+      "voice": "M",
+      "text": "I'm sorry about that, Ms. Park. Let me check. It looks like the second desk was out of stock, but a new shipment came in yesterday."
+     },
+     {
+      "voice": "W",
+      "text": "I see. We're opening the clinic on Thursday, so I need it before then."
+     },
+     {
+      "voice": "M",
+      "text": "No problem. I can have it delivered tomorrow afternoon, and I'll refund your delivery charge because of the mistake."
+     }
+    ],
+    "questions": [
+     {
+      "id": 6,
+      "text": "Why is the woman calling?",
+      "choices": [
+       "To cancel an order",
+       "To report a missing item",
+       "To ask about a price",
+       "To make a dental appointment"
+      ],
+      "answer": "B",
+      "explain": "Cô đặt 2 bàn nhưng chỉ nhận được 1, tức là báo thiếu hàng.",
+      "tag": "Ý chính"
+     },
+     {
+      "id": 7,
+      "text": "What will happen on Thursday?",
+      "choices": [
+       "A clinic will open.",
+       "A sale will begin.",
+       "A desk will be repaired.",
+       "A shipment will arrive."
+      ],
+      "answer": "A",
+      "explain": "Nghe được: We're opening the clinic on Thursday.",
+      "tag": "Chi tiết"
+     },
+     {
+      "id": 8,
+      "text": "What does the man offer to do?",
+      "choices": [
+       "Give a discount on a future order",
+       "Visit the clinic himself",
+       "Replace a damaged desk",
+       "Return a delivery fee"
+      ],
+      "answer": "D",
+      "explain": "refund your delivery charge = return a delivery fee.",
+      "tag": "Diễn đạt khác"
+     }
+    ]
+   },
+   {
+    "skill": "listening",
+    "part": 4,
+    "instruction": "Nghe thông báo rồi trả lời 2 câu hỏi.",
+    "script": [
+     {
+      "voice": "W",
+      "text": "Attention, shoppers. Thank you for visiting Harbor Electronics. This weekend only, all washing machines are twenty percent off."
+     },
+     {
+      "voice": "W",
+      "text": "And if you spend more than three hundred dollars, we'll install your new appliance for free. To learn more, please visit the customer service desk near the main entrance."
+     },
+     {
+      "voice": "W",
+      "text": "Also, please note that we will be closing one hour early tonight, at eight o'clock, for inventory."
+     }
+    ],
+    "questions": [
+     {
+      "id": 9,
+      "text": "How can customers receive free installation?",
+      "choices": [
+       "By joining a membership program",
+       "By ordering online",
+       "By spending over $300",
+       "By bringing a coupon"
+      ],
+      "answer": "C",
+      "explain": "Nghe được: if you spend more than three hundred dollars.",
+      "tag": "Chi tiết"
+     },
+     {
+      "id": 10,
+      "text": "What time does the store usually close?",
+      "choices": [
+       "At 7:00 P.M.",
+       "At 8:00 P.M.",
+       "At 9:00 P.M.",
+       "At 10:00 P.M."
+      ],
+      "answer": "C",
+      "explain": "Tối nay đóng lúc 8 giờ, sớm hơn 1 tiếng, vậy bình thường là 9 giờ.",
+      "tag": "Suy luận"
+     }
+    ]
+   },
+   {
+    "skill": "reading",
+    "part": 5,
+    "instruction": "Chọn từ đúng để điền vào chỗ trống.",
+    "questions": [
+     {
+      "id": 11,
+      "text": "Ms. Lee ____ to work by bus every day.",
+      "choices": [
+       "goes",
+       "go",
+       "going",
+       "gone"
+      ],
+      "answer": "A",
+      "explain": "every day là hiện tại đơn; Ms. Lee là số ít nên dùng goes.",
+      "tag": "Hiện tại đơn"
+     }
+    ]
+   },
+   {
+    "skill": "reading",
+    "part": 5,
+    "instruction": "Chọn từ đúng để điền vào chỗ trống.",
+    "questions": [
+     {
+      "id": 12,
+      "text": "The report must be submitted ____ Friday.",
+      "choices": [
+       "at",
+       "into",
+       "by",
+       "of"
+      ],
+      "answer": "C",
+      "explain": "by + mốc thời gian: muộn nhất là thứ Sáu.",
+      "tag": "Giới từ"
+     }
+    ]
+   },
+   {
+    "skill": "reading",
+    "part": 5,
+    "instruction": "Chọn từ đúng để điền vào chỗ trống.",
+    "questions": [
+     {
+      "id": 13,
+      "text": "Our sales team works very ____ during the holiday season.",
+      "choices": [
+       "hardly",
+       "hard",
+       "harder",
+       "hardness"
+      ],
+      "answer": "B",
+      "explain": "hard vừa là tính từ vừa là trạng từ. hardly nghĩa là 'hầu như không'.",
+      "tag": "Trạng từ"
+     }
+    ]
+   },
+   {
+    "skill": "reading",
+    "part": 5,
+    "instruction": "Chọn từ đúng để điền vào chỗ trống.",
+    "questions": [
+     {
+      "id": 14,
+      "text": "The new warehouse is ____ than the old one.",
+      "choices": [
+       "more spacious",
+       "spacious",
+       "most spacious",
+       "spaciously"
+      ],
+      "answer": "A",
+      "explain": "Có than nên dùng so sánh hơn.",
+      "tag": "So sánh"
+     }
+    ]
+   },
+   {
+    "skill": "reading",
+    "part": 5,
+    "instruction": "Chọn từ đúng để điền vào chỗ trống.",
+    "questions": [
+     {
+      "id": 15,
+      "text": "Mr. Kim ____ for this company since 2019.",
+      "choices": [
+       "works",
+       "is working",
+       "worked",
+       "has worked"
+      ],
+      "answer": "D",
+      "explain": "since + mốc quá khứ đi với hiện tại hoàn thành.",
+      "tag": "Hiện tại hoàn thành"
+     }
+    ]
+   },
+   {
+    "skill": "reading",
+    "part": 5,
+    "instruction": "Chọn từ đúng để điền vào chỗ trống.",
+    "questions": [
+     {
+      "id": 16,
+      "text": "All invoices must be ____ by the accounting department before payment.",
+      "choices": [
+       "approve",
+       "approving",
+       "approved",
+       "approval"
+      ],
+      "answer": "C",
+      "explain": "must be + V3 là câu bị động.",
+      "tag": "Bị động"
+     }
+    ]
+   },
+   {
+    "skill": "reading",
+    "part": 5,
+    "instruction": "Chọn từ đúng để điền vào chỗ trống.",
+    "questions": [
+     {
+      "id": 17,
+      "text": "____ the heavy rain, the outdoor event was held as scheduled.",
+      "choices": [
+       "Although",
+       "Despite",
+       "Because",
+       "However"
+      ],
+      "answer": "B",
+      "explain": "Phía sau là cụm danh từ nên dùng giới từ despite, không dùng although.",
+      "tag": "Liên từ và giới từ"
+     }
+    ]
+   },
+   {
+    "skill": "reading",
+    "part": 5,
+    "instruction": "Chọn từ đúng để điền vào chỗ trống.",
+    "questions": [
+     {
+      "id": 18,
+      "text": "Customers ____ purchase the extended warranty will receive free repairs for three years.",
+      "choices": [
+       "which",
+       "whose",
+       "whom",
+       "who"
+      ],
+      "answer": "D",
+      "explain": "Thay cho người và làm chủ ngữ của purchase nên dùng who.",
+      "tag": "Mệnh đề quan hệ"
+     }
+    ]
+   },
+   {
+    "skill": "reading",
+    "part": 5,
+    "instruction": "Chọn từ đúng để điền vào chỗ trống.",
+    "questions": [
+     {
+      "id": 19,
+      "text": "If the shipment ____ by noon, we will call the supplier.",
+      "choices": [
+       "will not arrive",
+       "not arrive",
+       "does not arrive",
+       "had not arrived"
+      ],
+      "answer": "C",
+      "explain": "Điều kiện loại 1: mệnh đề if dùng hiện tại đơn.",
+      "tag": "Câu điều kiện"
+     }
+    ]
+   },
+   {
+    "skill": "reading",
+    "part": 5,
+    "instruction": "Chọn từ đúng để điền vào chỗ trống.",
+    "questions": [
+     {
+      "id": 20,
+      "text": "Ms. Tran will be responsible for ____ the new employees.",
+      "choices": [
+       "training",
+       "train",
+       "trained",
+       "to train"
+      ],
+      "answer": "A",
+      "explain": "Sau giới từ for dùng V-ing.",
+      "tag": "V-ing và to V"
+     }
+    ]
+   },
+   {
+    "skill": "reading",
+    "part": 6,
+    "instruction": "Đọc thông báo và chọn đáp án cho từng chỗ trống.",
+    "passage": "To: All staff\nFrom: Daniel Reed, Office Manager\nSubject: Air conditioner maintenance\n\nPlease be advised that the air conditioning system on the third floor will be (21) ____ next Tuesday. Technicians will arrive at 8:00 A.M., and the work is expected to (22) ____ about four hours. (23) ____, employees on the third floor should use the meeting rooms on the second floor. (24) ____\n\nIf you have any questions, please contact me at extension 214.",
+    "questions": [
+     {
+      "id": 21,
+      "text": "Chỗ trống (21)",
+      "choices": [
+       "inspect",
+       "inspection",
+       "inspected",
+       "inspecting"
+      ],
+      "answer": "C",
+      "explain": "Hệ thống được kiểm tra: will be + V3.",
+      "tag": "Bị động"
+     },
+     {
+      "id": 22,
+      "text": "Chỗ trống (22)",
+      "choices": [
+       "take",
+       "spend",
+       "cost",
+       "hold"
+      ],
+      "answer": "A",
+      "explain": "Việc gì đó mất bao lâu thì dùng take. spend cần chủ ngữ là người.",
+      "tag": "Từ vựng"
+     },
+     {
+      "id": 23,
+      "text": "Chỗ trống (23)",
+      "choices": [
+       "However",
+       "During this time",
+       "For example",
+       "Otherwise"
+      ],
+      "answer": "B",
+      "explain": "Câu sau nói nhân viên làm gì trong 4 tiếng đó.",
+      "tag": "Từ nối"
+     },
+     {
+      "id": 24,
+      "text": "Chỗ trống (24)",
+      "choices": [
+       "The technicians were very friendly.",
+       "Thank you for buying our new air conditioner.",
+       "The third floor has ten offices.",
+       "We apologize for any inconvenience this may cause."
+      ],
+      "answer": "D",
+      "explain": "Câu xin lỗi vì bất tiện hợp với thông báo bảo trì sắp tới.",
+      "tag": "Chèn câu"
+     }
+    ]
+   },
+   {
+    "skill": "reading",
+    "part": 7,
+    "instruction": "Đọc tin tuyển dụng rồi trả lời 3 câu hỏi.",
+    "passage": "HOME & LIVING SUPERSTORE\nPart-time Sales Assistant\n\nWe are looking for a friendly sales assistant for our Oak Street branch.\n\nDuties: helping customers, arranging displays, and answering phone calls\nHours: weekday evenings, 5 P.M. to 9 P.M., and every Saturday\nRequirements: at least one year of experience in retail. Knowledge of electronics is a plus but not necessary.\n\nTo apply, send your résumé to our hiring team by June 15. Interviews will be held at our head office on Pine Avenue during the following week.",
+    "questions": [
+     {
+      "id": 25,
+      "text": "What is required of applicants?",
+      "choices": [
+       "A university degree",
+       "Experience in retail",
+       "Knowledge of electronics",
+       "A driver's license"
+      ],
+      "answer": "B",
+      "explain": "Yêu cầu: at least one year of experience in retail. Biết về đồ điện chỉ là điểm cộng.",
+      "tag": "Chi tiết"
+     },
+     {
+      "id": 26,
+      "text": "When would the sales assistant NOT work?",
+      "choices": [
+       "On Monday evening",
+       "On Wednesday evening",
+       "On Saturday",
+       "On Sunday"
+      ],
+      "answer": "D",
+      "explain": "Làm các tối trong tuần và thứ Bảy, không nhắc tới Chủ nhật.",
+      "tag": "Câu hỏi NOT"
+     },
+     {
+      "id": 27,
+      "text": "Where will interviews take place?",
+      "choices": [
+       "On Oak Street",
+       "Online",
+       "On Pine Avenue",
+       "By telephone"
+      ],
+      "answer": "C",
+      "explain": "Phỏng vấn ở trụ sở trên Pine Avenue. Oak Street là chi nhánh làm việc.",
+      "tag": "Chi tiết"
+     }
+    ]
+   },
+   {
+    "skill": "reading",
+    "part": 7,
+    "instruction": "Đọc email rồi trả lời 3 câu hỏi.",
+    "passage": "From: Rachel Moore\nTo: Victor Chen\nSubject: Kitchen design project\n\nDear Mr. Chen,\n\nThank you for sending the revised drawings for our restaurant kitchen. My business partner and I are pleased with the new layout, particularly the larger storage area.\n\nHowever, we are concerned about the cost. Your latest estimate is nearly 15 percent over the budget we agreed on in April. Would it be possible to use less expensive materials for the countertops? We would rather not reduce the size of the storage area.\n\nI will be traveling until Thursday and will be hard to reach, but my partner, Alan Webb, is available to discuss the matter before then. You can call him at our main office.\n\nBest regards,\nRachel Moore",
+    "questions": [
+     {
+      "id": 28,
+      "text": "What is the main purpose of the email?",
+      "choices": [
+       "To approve a final payment",
+       "To ask for a less costly option",
+       "To request a larger storage area",
+       "To cancel a project"
+      ],
+      "answer": "B",
+      "explain": "Cô lo về chi phí và hỏi có dùng vật liệu rẻ hơn được không.",
+      "tag": "Ý chính"
+     },
+     {
+      "id": 29,
+      "text": "What is indicated about the storage area?",
+      "choices": [
+       "It will be removed.",
+       "It is too small.",
+       "Ms. Moore wants to keep its size.",
+       "It is in the main office."
+      ],
+      "answer": "C",
+      "explain": "would rather not reduce the size = muốn giữ nguyên kích thước.",
+      "tag": "Diễn đạt khác"
+     },
+     {
+      "id": 30,
+      "text": "What should Mr. Chen do to discuss the matter before Thursday?",
+      "choices": [
+       "Call Ms. Moore",
+       "Visit the restaurant",
+       "Wait for a new budget",
+       "Contact Mr. Webb"
+      ],
+      "answer": "D",
+      "explain": "Cô Moore đi công tác tới thứ Năm, việc này trao đổi với ông Webb.",
+      "tag": "Suy luận"
+     }
+    ]
+   }
+  ],
+  "speakingWriting": [
+   {
+    "id": "S1",
+    "skill": "speaking",
+    "title": "Đọc to",
+    "prep": 45,
+    "time": 45,
+    "kind": "read",
+    "instruction": "Chuẩn bị 45 giây, rồi đọc to đoạn văn.",
+    "text": "Thank you for calling Harbor Electronics. Our store is open from nine in the morning until eight in the evening, seven days a week. To check on an order, request a repair, or speak with a sales representative, please stay on the line. Someone will be with you shortly."
+   },
+   {
+    "id": "S2",
+    "skill": "speaking",
+    "title": "Trả lời câu hỏi",
+    "prep": 3,
+    "time": 30,
+    "instruction": "Trả lời ngay trong 30 giây.",
+    "text": "Describe the place where you work or study. What do you like most about it, and why?"
+   },
+   {
+    "id": "S3",
+    "skill": "speaking",
+    "title": "Nêu ý kiến",
+    "prep": 45,
+    "time": 60,
+    "instruction": "Chuẩn bị 45 giây, nói 60 giây. Cần có ý kiến, lý do và ví dụ.",
+    "text": "Some people prefer to shop online. Others prefer to visit a store. Which do you prefer? Give reasons and examples."
+   },
+   {
+    "id": "W1",
+    "skill": "writing",
+    "title": "Viết câu theo tranh",
+    "prep": 0,
+    "time": 90,
+    "instruction": "Viết MỘT câu tiếng Anh tả cảnh này, dùng cả hai từ cho sẵn.",
+    "text": "Cảnh: một người đàn ông đang chất thùng hàng lên xe tải.\nTừ bắt buộc: load / truck"
+   },
+   {
+    "id": "W2",
+    "skill": "writing",
+    "title": "Viết câu theo tranh",
+    "prep": 0,
+    "time": 90,
+    "instruction": "Viết MỘT câu tiếng Anh tả cảnh này, dùng cả hai từ cho sẵn.",
+    "text": "Cảnh: nhiều người đang đứng đợi vì cửa hàng chưa mở cửa.\nTừ bắt buộc: wait / because"
+   },
+   {
+    "id": "W3",
+    "skill": "writing",
+    "title": "Trả lời email",
+    "prep": 0,
+    "time": 600,
+    "instruction": "Viết email trả lời trong 10 phút: đưa HAI thông tin về cửa hàng và hỏi MỘT câu.",
+    "text": "From: Emma Wilson\nTo: Customer Service\nSubject: Washing machine\n\nHello,\n\nI recently moved to this area and need to buy a washing machine. Could you tell me about your store and the services you offer?\n\nThank you,\nEmma Wilson"
+   }
+  ]
+ }
+};
+// NGÂN HÀNG CÂU HỎI tự soạn. Đáp án ĐÚNG luôn đứng đầu mảng, khi hiển thị sẽ được xáo trộn.
+// Mỗi tuần: 3 câu đầu ứng với 3 ý lý thuyết, câu 4 là bẫy hay gặp, câu 5–6 luyện thêm.
+// Cấu trúc: [câu hỏi, [đúng, sai, sai, sai], giải thích]
+const G = {
+1:[
+["The new intern ____ the files yesterday.",["organized","organization","organizing","organize"],"Câu cần động từ chính. yesterday nên dùng quá khứ organized; organizing thiếu be, organization là danh từ."],
+["The company announced the ____ of a new branch.",["development","develop","developed","developing"],"Sau mạo từ the và trước of cần danh từ, đuôi -ment."],
+["Please read the instructions ____.",["carefully","careful","care","carefulness"],"Bổ nghĩa cho động từ read cần trạng từ -ly."],
+["The receptionist gave us a very ____ welcome.",["friendly","friend","friendship","friends"],"friendly có đuôi -ly nhưng là tính từ, đứng trước danh từ welcome."],
+["The manager made a quick ____ about the schedule.",["decision","decide","decisive","decisively"],"Sau a + tính từ cần danh từ: decision."],
+["Our staff are very ____.",["creative","create","creation","creatively"],"Sau are cần tính từ: creative."]],
+2:[
+["The office needs new ____.",["equipment","equipments","an equipment","equipment's"],"equipment không đếm được: không thêm -s, không đi với an."],
+["I saw a van outside. ____ van was blue.",["The","A","An","Some"],"Nhắc lại lần hai, đã xác định nên dùng the."],
+["We don't have ____ time before the meeting.",["much","many","few","each"],"time (thời gian) không đếm được nên dùng much."],
+["The clerk gave me some useful ____ about the trains.",["information","informations","an information","informing"],"information luôn không đếm được."],
+["Each ____ receives a name badge.",["visitor","visitors","of visitor","visiting"],"each + danh từ số ít."],
+["Only a ____ seats are still available.",["few","little","much","every"],"seats đếm được số nhiều: a few."]],
+3:[
+["The bank ____ at 8:00 every weekday.",["opens","is opening","open","opened"],"Lịch cố định (every weekday) dùng hiện tại đơn, chủ ngữ số ít thêm -s."],
+["Please be quiet. Ms. Nga ____ to a client now.",["is talking","talks","talk","talked"],"now: việc đang xảy ra, dùng hiện tại tiếp diễn."],
+["Mr. Hung usually ____ lunch at his desk.",["eats","is eating","eat","eating"],"usually là dấu hiệu hiện tại đơn."],
+["I ____ the answer now.",["know","am knowing","knowing","knows"],"know là động từ trạng thái, không dùng tiếp diễn dù có now."],
+["We ____ a new supplier at the moment.",["are looking for","look for","looks for","looking for"],"at the moment: hiện tại tiếp diễn, cần are trước V-ing."],
+["This shop ____ to my uncle.",["belongs","is belonging","belong","belonging"],"belong không dùng tiếp diễn; chủ ngữ số ít nên thêm -s."]],
+4:[
+["The goods ____ last Tuesday.",["arrived","have arrived","arrive","have been arriving"],"last Tuesday là thời điểm đã rõ: quá khứ đơn."],
+["We ____ already ____ the order.",["have / shipped","did / ship","are / ship","has / shipped"],"already đi với hiện tại hoàn thành; We dùng have."],
+["She has worked here ____ three years.",["for","since","from","during"],"for + khoảng thời gian."],
+["Mr. Long ____ the company two weeks ago.",["joined","has joined","joins","join"],"Có ago thì không dùng have + V3."],
+["Sales have increased ____ January.",["since","for","in","at"],"since + mốc thời gian."],
+["____ you ____ the invoice yet?",["Have / received","Did / received","Are / receive","Has / received"],"yet đi với hiện tại hoàn thành: Have you received."]],
+5:[
+["The phone is ringing. I ____ answer it.",["will","am going","would have","used to"],"Quyết định ngay lúc nói dùng will."],
+["All visitors ____ wear a badge.",["must","must to","musts","have"],"must + động từ nguyên mẫu, không có to."],
+["I'll send the report before I ____ the office.",["leave","will leave","left","leaving"],"Mệnh đề before nói về tương lai dùng hiện tại đơn."],
+["We will start when the director ____.",["arrives","will arrive","is arrive","arriving"],"Không dùng will sau when."],
+["Take an umbrella. It ____ rain later.",["may","may to","is","has"],"may + V nguyên mẫu: có thể xảy ra."],
+["We've booked tickets. We ____ visit Hue next week.",["are going to","will to","go to","going to"],"Kế hoạch đã định: be going to."]],
+6:[
+["The meeting is ____ Monday.",["on","in","at","by"],"on + thứ, ngày."],
+["Please send the form ____ 5 P.M. tomorrow.",["by","until","in","since"],"by = muộn nhất là, hành động xảy ra một lần."],
+["Ms. Ha is in charge ____ the warehouse.",["of","for","to","with"],"Cụm cố định: in charge of."],
+["The sale continues ____ Sunday.",["until","by","at","within"],"continue là hành động kéo dài nên dùng until."],
+["The flight was delayed due ____ bad weather.",["to","of","for","with"],"Cụm cố định: due to."],
+["The store opens ____ 7:30.",["at","on","in","to"],"at + giờ."]],
+7:[
+["Please give the documents to ____.",["me","I","my","mine"],"Sau giới từ to dùng đại từ tân ngữ."],
+["He repaired the machine by ____.",["himself","him","his","he"],"by himself = tự một mình."],
+["The company is proud of ____ employees.",["its","their","it","it's"],"company là số ít, dùng its. it's là it is."],
+["This laptop is not yours. It is ____.",["mine","my","me","I"],"Đứng một mình không có danh từ theo sau: mine."],
+["Ms. Lan and ____ team finished early.",["her","she","hers","herself"],"Trước danh từ dùng tính từ sở hữu."],
+["The workers brought ____ own tools.",["their","theirs","them","they"],"Trước own dùng tính từ sở hữu."]],
+9:[
+["The instructions seem ____.",["clear","clearly","clarity","clearer than"],"Sau seem dùng tính từ."],
+["This route is ____ than the other one.",["shorter","short","shortest","more short"],"Tính từ ngắn: -er + than."],
+["The new system is ____ faster.",["much","very","more","most"],"much nhấn mạnh so sánh hơn; very không dùng được."],
+["The line was so long that we could ____ move.",["hardly","hard","harder","hardness"],"hardly = hầu như không."],
+["She is the ____ experienced person on the team.",["most","more","much","very"],"the most + tính từ dài."],
+["The second model is as ____ as the first.",["cheap","cheaper","cheapest","cheaply"],"as + nguyên mẫu + as."]],
+10:[
+["The invoices ____ every Friday.",["are processed","process","are processing","processed by"],"Hoá đơn được xử lý: be + V3, hiện tại đơn."],
+["The form must ____ in ink.",["be completed","complete","completed","be completing"],"Sau modal: be + V3."],
+["The new branch has ____ .",["been opened","opened by","being open","been open by"],"Không có tân ngữ phía sau, hoàn thành bị động: has been + V3."],
+["The accident ____ at noon.",["happened","was happened","has been happened","is happened"],"happen không có dạng bị động."],
+["The parcel ____ yesterday.",["was delivered","delivered","is delivered","has delivered"],"yesterday: bị động quá khứ."],
+["The lobby is being ____.",["painted","paint","painting","paints"],"is being + V3: đang được sơn."]],
+11:[
+["The price of these items ____ gone up.",["has","have","are","were"],"Chủ ngữ là The price, bỏ qua of these items."],
+["Every employee ____ a parking pass.",["receives","receive","are receiving","have received"],"Every + danh từ số ít + động từ số ít."],
+["A number of customers ____ complained.",["have","has","is","was"],"A number of + danh từ số nhiều, động từ số nhiều."],
+["The manager of the two stores ____ in Hanoi.",["lives","live","are living","have lived"],"Chủ ngữ là The manager, không chia theo stores."],
+["The number of orders ____ increasing.",["is","are","have","were"],"The number of + số ít."],
+["Everyone in the offices ____ invited.",["is","are","were","have"],"Everyone là số ít."]],
+12:[
+["Thank you for ____ us.",["contacting","contact","to contact","contacted"],"Sau giới từ dùng V-ing."],
+["We suggest ____ early.",["booking","to book","book","booked"],"suggest + V-ing."],
+["They decided ____ the price.",["to lower","lowering","lower","lowered"],"decide + to V."],
+["I look forward to ____ from you.",["hearing","hear","heard","be hearing"],"to trong look forward to là giới từ."],
+["Please avoid ____ near the exit.",["parking","to park","park","parked"],"avoid + V-ing."],
+["Would you like ____ a table?",["to reserve","reserving","reserve","reserved"],"would like + to V."]],
+13:[
+["The woman ____ called is our new client.",["who","which","whose","where"],"Chỉ người, làm chủ ngữ: who."],
+["The man ____ car is blocking the gate has been informed.",["whose","who","which","that"],"whose + danh từ: sở hữu."],
+["This is the factory ____ the parts are made.",["where","which","when","whose"],"Chỉ nơi chốn, phía sau đủ chủ ngữ và động từ: where."],
+["The report, ____ was long, has been approved.",["which","that","who","where"],"Sau dấu phẩy không dùng that."],
+["We sell phones ____ come with a warranty.",["that","who","whose","where"],"Chỉ vật, không có dấu phẩy: that."],
+["I remember the day ____ we opened.",["when","which","who","whose"],"Chỉ thời gian: when = on which."]],
+14:[
+["____ it was late, they kept working.",["Although","Despite","During","Because of"],"Sau chỗ trống là mệnh đề: liên từ although."],
+["The road was closed ____ construction.",["because of","because","although","unless"],"Sau chỗ trống là cụm danh từ."],
+["The hotel is small. ____, it is very popular.",["However","Therefore","Because","Despite"],"Hai ý trái ngược: However."],
+["____ the high price, the tickets sold out.",["Despite","Although","Even","However"],"Trước cụm danh từ dùng despite."],
+["Sales fell; ____, we cut costs.",["therefore","despite","during","unless"],"Quan hệ nguyên nhân – kết quả."],
+["Please stay seated ____ the presentation.",["during","while","when","because"],"during + cụm danh từ; while cần mệnh đề."]],
+15:[
+["If you ____ this week, you will get a gift.",["join","will join","joined","would join"],"Loại 1: mệnh đề if dùng hiện tại đơn."],
+["If I ____ more time, I would take a course.",["had","have","will have","would have"],"Loại 2: If + quá khứ đơn, would + V."],
+["____ you need help, please call us.",["Should","Would","If should","Unless"],"Đảo ngữ loại 1: Should you need..."],
+["If it rains, we ____ indoors.",["will meet","met","would have met","meeting"],"Loại 1: mệnh đề chính dùng will."],
+["You can't enter ____ you have a pass.",["unless","if","because","so"],"unless = if not."],
+["If the price were lower, I ____ it.",["would buy","will buy","buy","bought"],"Loại 2: would + V."]],
+16:[
+["The long meeting was very ____.",["tiring","tired","tire","tiredly"],"-ing: gây ra cảm giác."],
+["Orders ____ online are shipped free.",["placed","placing","place","are placed"],"Rút gọn bị động: orders (which are) placed."],
+["Please see the ____ file.",["attached","attaching","attach","attachment of"],"Cụm cố định: the attached file."],
+["We were ____ with the results.",["disappointed","disappointing","disappoint","disappointment"],"-ed: người cảm thấy."],
+["The woman ____ by the door is Ms. Vy.",["standing","stood","stands","is standing"],"Rút gọn chủ động: woman (who is) standing."],
+["It is a ____ company in this field.",["leading","led","lead","leader"],"a leading company: công ty hàng đầu."]],
+17:[
+["The store will ____ its prices next month.",["raise","rise","arise","risen"],"raise cần tân ngữ; rise tự tăng."],
+["Can I ____ your stapler for a minute?",["borrow","lend","loan to","owe"],"borrow = mượn của người khác."],
+["We must ____ the deadline.",["meet","do","make","take"],"Cụm: meet a deadline."],
+["Fuel costs continue to ____.",["rise","raise","lift","increase it"],"Không có tân ngữ: rise."],
+["Let's ____ the new plan.",["discuss","discuss about","discuss on","discussing"],"discuss không có giới từ theo sau."],
+["The team will ____ a survey.",["conduct","make","take","hold on"],"Cụm: conduct a survey."]]
+};
+
+// LUYỆN NGHE / ĐỌC thêm (tự soạn). script: lời đọc bằng giọng máy.
+const SETS = [
+ {id:"p2a",part:2,title:"Part 2 – Hỏi đáp (bộ 1)",hide:true,items:[
+  ["Where should I put these boxes?",["In the storage room.","About twenty of them.","Yes, you should."],"Where hỏi nơi chốn."],
+  ["Who is leading the training session?",["Ms. Brown from HR.","On the third floor.","For two hours."],"Who hỏi người."],
+  ["When is the report due?",["By Friday morning.","It's a sales report.","To the manager."],"When hỏi thời gian."],
+  ["Why was the flight delayed?",["Because of heavy fog.","At gate twelve.","A window seat, please."],"Why hỏi lý do."],
+  ["Would you like coffee or tea?",["Tea would be nice.","Yes, I would.","The café is closed on Sunday."],"Câu hỏi lựa chọn: chọn một bên."]]},
+ {id:"p2b",part:2,title:"Part 2 – Trả lời gián tiếp (bộ 2)",hide:true,items:[
+  ["Has the new schedule been posted?",["I haven't checked the board yet.","By post, I think.","A very busy week."],"Trả lời gián tiếp: chưa biết vì chưa xem. 'post' là bẫy lặp âm."],
+  ["How much does this printer cost?",["The price tag is on the side.","It prints in color.","Yes, very much."],"Gợi ý xem thẻ giá."],
+  ["Can you help me move this desk?",["Sure, give me a minute.","It's a new desk.","I moved here last year."],"Đồng ý giúp."],
+  ["You're coming to the meeting, aren't you?",["Actually, I have a client visit.","The meeting room.","Yes, it came yesterday."],"Câu hỏi đuôi: từ chối gián tiếp."],
+  ["What did you think of the presentation?",["It was very informative.","At the conference center.","I think it's Monday."],"Hỏi ý kiến."]]},
+ {id:"p3a",part:3,title:"Part 3 – Hội thoại: hoãn cuộc họp",
+  script:[["W","Tom, can we move our two o'clock meeting? The client wants to visit the warehouse this afternoon."],["M","Sure. Would tomorrow morning work for you?"],["W","Yes, ten o'clock is good. I'll book the small conference room."],["M","Great. I'll email the agenda to everyone."]],
+  qs:[["Why does the woman want to change the meeting?",["A client is visiting.","A room is being painted.","She is feeling ill.","The agenda is not ready."],"The client wants to visit the warehouse."],
+   ["When will the meeting probably take place?",["Tomorrow at 10:00","Today at 2:00","Today at 10:00","Next week"],"Tomorrow morning, ten o'clock."],
+   ["What will the man do?",["Send an agenda","Book a room","Call the client","Visit the warehouse"],"I'll email the agenda. Đặt phòng là việc của người phụ nữ."]]},
+ {id:"p4a",part:4,title:"Part 4 – Tin nhắn thoại: giao hàng",
+  script:[["M","Hello, Ms. Diaz. This is Mark from Sunrise Furniture. Your bookshelf is ready, and we can deliver it on Saturday between nine and noon. If that time isn't convenient, please call us back by Thursday. Our number is on your receipt."]],
+  qs:[["Why is the speaker calling?",["To arrange a delivery","To offer a discount","To report a damaged item","To request a payment"],"we can deliver it on Saturday."],
+   ["What should the listener do if the time is not suitable?",["Call by Thursday","Visit the store","Send an email","Wait until Saturday"],"please call us back by Thursday."],
+   ["Where can the listener find the phone number?",["On a receipt","On a website","In a brochure","On the box"],"Our number is on your receipt."]]},
+ {id:"p6a",part:6,title:"Part 6 – Email: đổi giờ mở cửa",
+  passage:"Dear members,\n\nStarting July 1, the Lakeside Fitness Center will (1) ____ its opening hours. We will now open at 6:00 A.M. instead of 7:00 A.M. This change is a response to (2) ____ from many of you. (3) ____, the pool will keep its current schedule. (4) ____",
+  qs:[["Chỗ trống (1)",["extend","extension","extensive","extended"],"Sau will dùng động từ nguyên mẫu."],
+   ["Chỗ trống (2)",["requests","requested","requesting","to request"],"Sau giới từ to cần danh từ."],
+   ["Chỗ trống (3)",["However","Because","For example","Therefore"],"Ý trái ngược: hồ bơi không đổi giờ."],
+   ["Chỗ trống (4)",["We look forward to seeing you.","The pool was built in 2010.","Our staff enjoy cooking.","Your order has been shipped."],"Câu kết lịch sự, hợp ngữ cảnh."]]},
+ {id:"p7a",part:7,title:"Part 7 – Thông báo thư viện",
+  passage:"CITY LIBRARY NOTICE\n\nThe second floor will be closed from March 3 to March 10 for carpet replacement. Study desks have been moved to the ground floor. Books may still be returned at the front desk or in the box outside the main door. Evening classes will not be held during this week.",
+  qs:[["Why will the second floor be closed?",["New carpet will be installed.","Books will be counted.","A class will use it.","The roof will be repaired."],"for carpet replacement = lắp thảm mới."],
+   ["What is NOT mentioned?",["A late fee","Study desks","Returning books","Evening classes"],"Không nhắc phí trễ hạn."],
+   ["Where have the study desks been moved?",["To the ground floor","Outside the main door","To the second floor","To another library"],"moved to the ground floor."]]}
+];
+
+</script>
+<script>
+"use strict";
+// ===== Tiện ích =====
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const KEY = "toeic600";
+// Ngày theo giờ địa phương (không dùng toISOString)
+const ymd = (d = new Date()) => d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,"0") + "-" + String(d.getDate()).padStart(2,"0");
+const parseDay = s => { const [y,m,d] = s.split("-").map(Number); return new Date(y, m-1, d); };
+const addDays = (s,n) => { const d = parseDay(s); d.setDate(d.getDate()+n); return ymd(d); };
+const shuffle = a => { a = a.slice(); for (let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; };
+
+// ===== Lưu trữ =====
+const DEF = () => ({start:DATA.meta.startDate, targets:{...DATA.meta.targets}, pauses:0, group:null, done:{}, days:{}, srs:{}, words:[], wrong:{}, stats:{}, drafts:{}, rubric:[], scores:[], learned:{}, placement:null});
+let S = DEF();
+try { Object.assign(S, JSON.parse(localStorage.getItem(KEY) || "{}")); } catch(e) {}
+const persist = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e) { alert("Không lưu được tiến độ trên trình duyệt này."); } };
+const save = () => { S.updated = Date.now(); persist(); scheduleSync(); };
+
+// ===== Đồng bộ giữa các máy qua một Gist bí mật trên GitHub =====
+// Mã truy cập chỉ nằm ở khoá riêng, không đi vào file xuất dữ liệu
+const SKEY = "toeic600.sync", GFILE = "toeic600.json";
+let SY = {}; try { SY = JSON.parse(localStorage.getItem(SKEY) || "{}"); } catch(e) {}
+let syncTimer = null, syncing = false, syncMsg = "";
+const saveSY = () => localStorage.setItem(SKEY, JSON.stringify(SY));
+function scheduleSync(){ if (!SY.token) return; clearTimeout(syncTimer); syncTimer = setTimeout(sync, 3000); }
+async function gh(path, opt={}){
+  const r = await fetch("https://api.github.com" + path, {cache:"no-store", ...opt, headers:{Authorization:"Bearer "+SY.token, Accept:"application/vnd.github+json"}});
+  if (!r.ok) throw new Error(r.status===401 ? "Mã truy cập sai hoặc đã hết hạn" : r.status===403 || r.status===404 ? "Mã truy cập chưa có quyền Gists (đọc và ghi)" : "GitHub báo lỗi " + r.status);
+  return r.json();
+}
+// Hai máy cùng sửa khi chưa đồng bộ: gộp lại để không mất bài
+function merge(a, b){
+  const [old, neu] = (a.updated||0) <= (b.updated||0) ? [a,b] : [b,a];
+  const out = {...old, ...neu};
+  for (const k of ["done","days","srs","wrong","drafts","learned","stats"]) out[k] = {...old[k], ...neu[k]};
+  for (const [p,s] of Object.entries(old.stats||{})) if (s.all > (out.stats[p]?.all||0)) out.stats[p] = s;
+  const union = k => [...new Map([...(old[k]||[]), ...(neu[k]||[])].map(x=>[x.id || JSON.stringify(x), x])).values()];
+  for (const k of ["words","rubric","scores"]) out[k] = union(k);
+  out.placement = neu.placement || old.placement; out.group = neu.group || old.group;
+  return out;
+}
+async function sync(){
+  if (!SY.token) return;
+  if (syncing) return scheduleSync();
+  syncing = true; let changed = false;
+  try {
+    if (!SY.id) {
+      for (let p=1; p<=10 && !SY.id; p++) { const l = await gh(`/gists?per_page=100&page=${p}`); SY.id = l.find(g=>g.files[GFILE])?.id; if (l.length<100) break; }
+    }
+    let remote = null;
+    if (SY.id) remote = JSON.parse((await gh("/gists/"+SY.id)).files[GFILE].content);
+    if (remote && remote.updated !== SY.last) {
+      const untouched = !S.updated || S.updated === SY.last;
+      const next = untouched ? remote : merge(remote, S);
+      if (!untouched) next.updated = Date.now();
+      S = Object.assign(DEF(), next); persist(); changed = true;
+    }
+    if (!S.updated) { S.updated = Date.now(); persist(); }
+    if (!remote || S.updated !== remote.updated) {
+      const sent = S.updated, files = {[GFILE]:{content:JSON.stringify(S)}};
+      if (SY.id) await gh("/gists/"+SY.id, {method:"PATCH", body:JSON.stringify({files})});
+      else SY.id = (await gh("/gists", {method:"POST", body:JSON.stringify({public:false, description:"Tiến độ học TOEIC 600", files})})).id;
+      SY.last = sent;
+    } else SY.last = remote.updated;
+    saveSY(); syncMsg = "✅ Đã đồng bộ lúc " + new Date().toLocaleTimeString("vi-VN");
+  } catch(e) { syncMsg = "⚠ Chưa đồng bộ được: " + (e instanceof TypeError ? "không có mạng" : e.message); }
+  syncing = false;
+  const el = document.querySelector("#syncmsg"); if (el) el.textContent = syncMsg;
+  // chỉ vẽ lại ở màn hình không có bài đang làm dở
+  if (changed && ["today","progress","settings"].includes(tab)) go(tab);
+}
+const touch = () => { S.days[ymd()] = 1; save(); };
+function streak(){ let d = ymd(), n = 0; if (!S.days[d]) d = addDays(d,-1); while (S.days[d]) { n++; d = addDays(d,-1); } return n; }
+
+// ===== Lộ trình =====
+function plan(){
+  const g = S.group;
+  if (g === "A") return [1,2,3,4,1,2,3,4].concat(DATA.weeks.slice(4).map(w=>w.week)).map(n => ({c:n, sw:[n]}));
+  if (g === "C") return Array.from({length:20}, (_,i) => ({c:i+9, sw: i<8 ? [2*i+1, 2*i+2] : [i+9]}));
+  return DATA.weeks.map(w => ({c:w.week, sw:[w.week]}));
+}
+function now(){
+  const diff = Math.round((parseDay(ymd()) - parseDay(S.start)) / 864e5);
+  const p = plan();
+  const raw = Math.floor(diff/7) + 1 - S.pauses;
+  const i = Math.min(Math.max(raw,1), p.length);
+  return {diff, i, total:p.length, ...p[i-1]};
+}
+const W = n => DATA.weeks[n-1];
+
+// ===== Kho câu hỏi =====
+const Q = {}; // id -> {q, choices, ans (chữ đúng), ex, part, tag, script, passage, hide}
+function add(id, o){ Q[id] = {id, ...o}; return id; }
+for (const [w, list] of Object.entries(G))
+  list.forEach((a,i) => add(`g${w}-${i+1}`, {q:a[0], choices:a[1], ans:a[1][0], ex:a[2], part:5, tag:W(+w).grammar.topic, week:+w}));
+for (const s of SETS) {
+  if (s.items) s.ids = s.items.map((a,i) => add(`${s.id}-${i+1}`, {q:"", choices:a[1], ans:a[1][0], ex:a[2], part:2, tag:"Hỏi đáp", hide:true, say:a[0]}));
+  else s.ids = s.qs.map((a,i) => add(`${s.id}-${i+1}`, {q:a[0], choices:a[1], ans:a[1][0], ex:a[2], part:s.part, tag:"Part "+s.part, script:s.script, passage:s.passage}));
+}
+const PT = DATA.placementTest;
+const ptIds = [];
+PT.groups.forEach(g => g.questions.forEach(x => ptIds.push(add("pt-"+x.id, {
+  q:x.text, choices:x.choices, ans:x.choices["ABCD".indexOf(x.answer)], ex:x.explain, part:g.part, tag:x.tag,
+  script:g.script && g.script.map(l=>[l.voice,l.text]), passage:g.passage, hide:g.hideChoices, fixed:true, skill:g.skill, instr:g.instruction}))));
+const allWords = () => DATA.weeks.flatMap(w => w.vocab.map(v=>({...v, week:w.week}))).concat(S.words);
+function vocabQ(v){
+  const others = shuffle(allWords().filter(x => x.meaning !== v.meaning)).slice(0,3).map(x=>x.meaning);
+  return add("v:"+v.id, {q:`"${v.word}" (${v.type}) nghĩa là gì?`, choices:[v.meaning,...others], ans:v.meaning, ex:`${v.word}: ${v.meaning}. Ví dụ: ${v.example}`, part:"Từ vựng", tag:"Từ vựng"});
+}
+function ensureQ(id){ if (!Q[id] && id.startsWith("v:")) { const v = allWords().find(x=>"v:"+x.id===id); if (v) vocabQ(v); } return Q[id]; }
+
+// Ghi nhận đúng/sai: sai thì vào sổ lỗi, đúng 2 lần liên tiếp thì ra khỏi sổ
+function record(q, ok){
+  const st = S.stats[q.part] ||= {ok:0, all:0}; st.all++; if (ok) st.ok++;
+  if (!ok) S.wrong[q.id] = {streak:0};
+  else if (S.wrong[q.id] && ++S.wrong[q.id].streak >= 2) delete S.wrong[q.id];
+  touch();
+}
+
+// ===== Giọng đọc =====
+function speak(lines){
+  if (!("speechSynthesis" in window)) return alert("Máy không hỗ trợ đọc. Hãy xem lời thoại.");
+  speechSynthesis.cancel();
+  const vs = speechSynthesis.getVoices().filter(v => v.lang.replace("_","-") === "en-US");
+  for (const [voice, text] of lines) {
+    const u = new SpeechSynthesisUtterance(text); u.lang = "en-US"; u.rate = .9;
+    if (vs.length) u.voice = vs[voice === "M" && vs.length > 1 ? 1 : 0];
+    u.pitch = voice === "M" ? .8 : 1.15;
+    speechSynthesis.speak(u);
+  }
+}
+const linesOf = q => q.script || [["W",q.say], ...q.shown.map((c,i)=>["M","ABC"[i]+". "+c])];
+
+// ===== Đồng hồ (chỉ một đồng hồ chạy tại một thời điểm) =====
+let tick = null, rec = null;
+const stopTimer = () => { clearInterval(tick); tick = null; };
+const mmss = s => String(Math.floor(s/60)).padStart(2,"0") + ":" + String(s%60).padStart(2,"0");
+function countdown(el, sec, done){
+  stopTimer(); const end = Date.now() + sec*1000;
+  const step = () => { const left = Math.max(0, Math.ceil((end - Date.now())/1000)); el.textContent = mmss(left); if (!left) { stopTimer(); done && done(); } };
+  step(); tick = setInterval(step, 250);
+}
+
+// ===== Bài trắc nghiệm dùng chung =====
+// mode "instant": chấm ngay từng câu; "exam": nộp rồi mới hiện đáp án
+function quiz(box, ids, {mode="exam", minutes=0, onDone}={}){
+  const list = ids.map(ensureQ).filter(Boolean).map(q => ({...q, shown: q.fixed ? q.choices : shuffle(q.choices), pick:null}));
+  let submitted = false;
+  const letter = i => "ABCD"[i];
+  const draw = () => {
+    let lastBlock = "";
+    box.innerHTML = (minutes && !submitted ? `<div class="card row">⏱ <b class="big" id="clock">--:--</b></div>` : "") + list.map((q,n) => {
+      const show = submitted || (mode==="instant" && q.pick !== null);
+      const block = (q.passage || "") + JSON.stringify(q.script || q.say || "");
+      let head = "";
+      if (q.passage && block !== lastBlock) head = `<div class="pass">${esc(q.passage)}</div>`;
+      if ((q.script || q.say) && block !== lastBlock) head += `<p><button data-say="${n}">▶ Nghe</button></p>` + (show ? `<div class="pass">${linesOf(q).map(l=>esc(l[1])).join("\n")}</div>` : ("speechSynthesis" in window ? "" : `<div class="pass">${linesOf(q).map(l=>esc(l[1])).join("\n")}</div>`));
+      lastBlock = block;
+      return `<div class="card">${head}<p><b>Câu ${n+1}.</b> ${esc(q.q)}</p>` +
+        q.shown.map((c,i) => {
+          let cls = q.pick===i ? "sel" : "";
+          if (show) cls = c===q.ans ? "ok" : q.pick===i ? "bad" : "";
+          return `<button class="opt ${cls}" data-q="${n}" data-i="${i}" ${show?"disabled":""}>${letter(i)}. ${q.hide && !show ? "" : esc(c)}</button>`;
+        }).join("") +
+        (show ? `<div class="ex">${q.pick===null ? "⚠ Chưa chọn. " : q.shown[q.pick]===q.ans ? "✅ Đúng. " : "❌ Sai. "}${esc(q.ex)}</div>` : "") + `</div>`;
+    }).join("") + (mode==="exam" && !submitted ? `<button class="pri" data-submit>Nộp bài</button>` : "") + `<div id="result"></div>`;
+  };
+  const score = () => list.filter(q => q.pick!==null && q.shown[q.pick]===q.ans).length;
+  const finish = () => {
+    stopTimer(); submitted = true;
+    list.forEach(q => record(q, q.pick!==null && q.shown[q.pick]===q.ans));
+    draw();
+    box.querySelector("#result").innerHTML = `<div class="card"><h2>Kết quả: ${score()}/${list.length}</h2></div>`;
+    onDone && onDone(score(), list);
+    box.querySelector("#result").scrollIntoView({block:"center"});
+  };
+  box.onclick = e => {
+    const b = e.target.closest("button"); if (!b || !box.contains(b)) return;
+    if (b.dataset.say !== undefined) return speak(linesOf(list[b.dataset.say]));
+    if (b.dataset.submit !== undefined) {
+      const miss = list.filter(q=>q.pick===null).length;
+      if (!miss || confirm(`Còn ${miss} câu chưa chọn. Vẫn nộp?`)) finish();
+      return;
+    }
+    if (b.dataset.q === undefined) return;
+    const q = list[b.dataset.q]; q.pick = +b.dataset.i;
+    if (mode === "instant") {
+      record(q, q.shown[q.pick]===q.ans);
+      redraw();
+      if (list.every(x=>x.pick!==null)) { box.querySelector("#result").innerHTML = `<div class="card"><h2>Đúng ${score()}/${list.length}</h2></div>`; onDone && onDone(score(), list); }
+    } else {
+      // chỉ tô lựa chọn, không vẽ lại để đồng hồ tiếp tục chạy
+      box.querySelectorAll(`[data-q="${b.dataset.q}"]`).forEach(x => x.classList.toggle("sel", x===b));
+    }
+  };
+  const redraw = () => { const y = scrollY; draw(); scrollTo(0,y); };
+  draw();
+  if (minutes) countdown(box.querySelector("#clock"), minutes*60, () => { if (box.isConnected) { alert("Hết giờ!"); finish(); } });
+}
+
+// ===== Thanh điều hướng =====
+const TABS = [["today","Hôm nay"],["learn","Học từng bước"],["practice","Luyện tập"],["placement","Test đầu vào"],["vocab","Từ vựng"],["speak","Nói"],["write","Viết"],["wrong","Sổ lỗi"],["progress","Tiến độ"],["settings","Cài đặt"]];
+let tab = "today";
+function go(t){
+  tab = t; stopTimer(); if (rec && rec.state === "recording") rec.stop();
+  if ("speechSynthesis" in window) speechSynthesis.cancel();
+  $("#nav").innerHTML = TABS.map(([id,n]) => `<button class="${id===t?"on":""}" data-tab="${id}">${n}</button>`).join("");
+  const app = document.createElement("main"); app.id = "app"; $("#app").replaceWith(app); // bỏ hết sự kiện cũ
+  VIEWS[t](app); scrollTo(0,0);
+  $("#nav .on").scrollIntoView({block:"nearest", inline:"nearest"});
+}
+$("#nav").onclick = e => { const t = e.target.dataset.tab; if (t) go(t); };
+const weekSelect = (sel, filter=()=>true) => DATA.weeks.filter(filter).map(w => `<option value="${w.week}" ${w.week===sel?"selected":""}>Tuần ${w.week}: ${esc(w.grammar.topic)}</option>`).join("");
+
+const VIEWS = {};
+// ===== Hôm nay =====
+VIEWS.today = app => {
+  const n = now(), w = W(n.c), wd = (new Date().getDay()+6)%7;
+  const t = (n.c >= 25 ? DATA.weeklyTemplatePhase4 : DATA.weeklyTemplate)[wd];
+  const due = allWords().filter(v => S.srs[v.id] && S.srs[v.id].due <= ymd()).length;
+  app.innerHTML = `<h1>${esc(t.day)}, ${parseDay(ymd()).toLocaleDateString("vi-VN")}</h1>
+  ${n.diff < 0 ? `<div class="card warn">Lộ trình bắt đầu sau <b>${-n.diff} ngày</b> (${parseDay(S.start).toLocaleDateString("vi-VN")}). Trong lúc chờ, hãy làm <b>Test đầu vào</b>.</div>` : ""}
+  <div class="grid">
+    <div class="card"><div class="mute">Tuần lộ trình</div><div class="big">${n.i}/${n.total}</div></div>
+    <div class="card"><div class="mute">Chuỗi ngày học</div><div class="big">🔥 ${streak()}</div></div>
+    <div class="card"><div class="mute">Từ đến hạn ôn</div><div class="big">${due}</div></div>
+  </div>
+  <div class="card"><h2>${esc(w.phaseName)} · ${esc(w.grammar.topic)}</h2>
+    <div class="mute">Nghe: ${esc(w.listening)}<br>Đọc: ${esc(w.reading)}<br>Từ vựng: ${esc(w.vocabTopic)}${w.milestone?`<br>Mốc: ${esc(w.milestone)}`:""}</div></div>
+  <div class="card"><h2>${esc(t.title)} <span class="mute">${esc(t.time)} · ${t.minutes} phút</span></h2>
+    ${t.blocks.map((b,i) => `<label class="task"><input type="checkbox" data-k="${ymd()}#${i}" ${S.done[ymd()+"#"+i]?"checked":""}><span>${esc(b)}</span></label>`).join("")}
+    <p class="mute">Ngày quá bận: chỉ ôn từ đến hạn 5 phút vẫn giữ được chuỗi.</p></div>
+  <div class="row"><button class="pri" data-go="learn">Học bài tuần này</button><button data-go="vocab">Ôn từ</button><button data-go="practice">Luyện tập</button></div>`;
+  app.onchange = e => { const k = e.target.dataset.k; if (!k) return; if (e.target.checked) { S.done[k]=1; touch(); } else { delete S.done[k]; save(); } };
+  app.onclick = e => { if (e.target.dataset.go) go(e.target.dataset.go); };
+};
+
+// ===== Học từng bước =====
+let learnWeek = null;
+VIEWS.learn = app => {
+  learnWeek ||= now().c;
+  const w = W(learnWeek), g = w.grammar, bank = G[learnWeek];
+  const steps = [];
+  g.points.forEach((p,i) => steps.push({t:`Ý ${i+1}`, html:`<h2>Lý thuyết ${i+1}/${g.points.length}</h2><p style="font-size:1.1rem">${esc(p)}</p>`, ids: bank ? [`g${learnWeek}-${i+1}`] : []}));
+  if (g.example || g.trap) steps.push({t:"Ví dụ & bẫy", html:`<h2>Ví dụ</h2><p><i>${esc(g.example)}</i> <button data-ex>▶ Nghe</button></p><div class="warn">⚠ Dễ sai: ${esc(g.trap)}</div>`, ids: bank ? [`g${learnWeek}-4`] : []});
+  if (bank) steps.push({t:"Củng cố", html:`<h2>Củng cố cả bài</h2><p class="mute">Làm hết rồi nộp để xem giải thích.</p>`, ids:[5,6,1,2,3,4].map(i=>`g${learnWeek}-${i}`), exam:true});
+  if (w.vocab.length) steps.push({t:"Từ vựng", html:`<h2>Kiểm tra nhanh từ vựng: ${esc(w.vocabTopic)}</h2><p class="mute">Xem danh sách, sau đó trả lời 5 câu.</p><details><summary>Xem ${w.vocab.length} từ của tuần</summary>${w.vocab.map(v=>`<p><b>${esc(v.word)}</b> (${esc(v.type)}): ${esc(v.meaning)} — <i>${esc(v.example)}</i></p>`).join("")}</details>`, ids: shuffle(w.vocab).slice(0,5).map(vocabQ)});
+  let i = 0;
+  const draw = () => {
+    stopTimer();
+    const s = steps[i];
+    app.innerHTML = `<h1>Học từng bước</h1><div class="card"><select id="wk" style="width:100%">${weekSelect(learnWeek)}</select>
+      <p class="mute">${esc(w.phaseName)} · Bước ${i+1}/${steps.length}: ${s.t} ${S.learned[learnWeek]?"· ✅ đã học xong":""}</p><div class="bar"><i style="width:${(i+1)/steps.length*100}%"></i></div></div>
+      <div class="card">${s.html}${!bank && i<g.points.length ? `<p class="mute">Tuần này là tuần ôn/luyện đề: làm lại câu trong Sổ lỗi và kiểm tra từ vựng.</p>`:""}</div>
+      <div id="qz"></div>
+      <div class="row" style="justify-content:space-between"><button data-nav="-1" ${i?"":"disabled"}>← Trước</button><button class="pri" data-nav="1">${i<steps.length-1?"Tiếp →":"Hoàn thành bài ✓"}</button></div>`;
+    if (s.ids.length) quiz($("#qz"), s.ids, {mode: s.exam ? "exam" : "instant"});
+    app.querySelector("#wk").onchange = e => { learnWeek = +e.target.value; go("learn"); };
+    app.querySelectorAll("[data-nav]").forEach(b => b.onclick = () => {
+      const d = +b.dataset.nav;
+      if (i+d >= steps.length) { S.learned[learnWeek]=1; touch(); alert("Đã hoàn thành bài tuần "+learnWeek+"!"); return go("today"); }
+      i += d; draw(); scrollTo(0,0);
+    });
+    const ex = app.querySelector("[data-ex]"); if (ex) ex.onclick = () => speak([["W", g.example]]);
+  };
+  if (!steps.length) { app.innerHTML = `<h1>Học từng bước</h1><div class="card"><select id="wk">${weekSelect(learnWeek)}</select><p>${esc(g.topic)}. Tuần này tập trung luyện Nói và Viết.</p></div>`; app.querySelector("#wk").onchange = e => { learnWeek=+e.target.value; go("learn"); }; return; }
+  draw();
+};
+
+// ===== Luyện tập =====
+VIEWS.practice = app => {
+  app.innerHTML = `<h1>Luyện tập</h1>
+  <div class="card"><h2>Part 5 – Ngữ pháp theo tuần</h2><div class="row"><select id="pw">${weekSelect(G[now().c]?now().c:1, w=>G[w.week])}</select><button class="pri" data-run="g">Làm (3 phút)</button><button data-run="mix">Trộn 15 câu (7 phút)</button></div></div>
+  <div class="card"><h2>Từ vựng</h2><div class="row"><select id="vw">${DATA.weeks.filter(w=>w.vocab.length).map(w=>`<option value="${w.week}" ${w.week===now().c?"selected":""}>Tuần ${w.week}: ${esc(w.vocabTopic)}</option>`).join("")}</select><button class="pri" data-run="v">10 câu (4 phút)</button></div></div>
+  <div class="card"><h2>Nghe và Đọc theo Part</h2><div class="grid">${SETS.map((s,i)=>`<button data-run="${i}">${esc(s.title)}</button>`).join("")}</div></div>
+  <div id="qz"></div>`;
+  app.onclick = e => {
+    const r = e.target.dataset.run; if (r === undefined) return;
+    let ids, min;
+    if (r==="g") { const w = $("#pw").value; ids = shuffle([1,2,3,4,5,6]).map(i=>`g${w}-${i}`); min = 3; }
+    else if (r==="mix") { ids = shuffle(Object.keys(Q).filter(k=>/^g\d/.test(k))).slice(0,15); min = 7; }
+    else if (r==="v") { ids = shuffle(W(+$("#vw").value).vocab).slice(0,10).map(vocabQ); min = 4; }
+    else { ids = SETS[r].ids; min = SETS[r].passage ? 4 : 3; }
+    // tạo khung mới để sự kiện của bài cũ không còn
+    const box = document.createElement("div"); box.id = "qz"; $("#qz").replaceWith(box);
+    quiz(box, ids, {minutes:min}); box.scrollIntoView();
+  };
+};
+
+// ===== Test đầu vào =====
+const bandOf = n => PT.bands.find(b => n>=b.min && n<=b.max);
+VIEWS.placement = app => {
+  const p = S.placement;
+  app.innerHTML = `<h1>Test đầu vào</h1>
+  <div class="card"><p>${PT.totalQuestions} câu, khoảng ${PT.minutes} phút. ${esc(PT.note)} Không xem được đáp án trước khi nộp.</p>
+  ${p?`<div class="ex">Lần gần nhất: <b>${p.score}/30</b> (nghe ${p.l}/10, đọc ${p.r}/20). ${esc(bandOf(p.score).name)}. ${esc(bandOf(p.score).advice)}</div>`:""}
+  <div class="row"><button class="pri" data-a="lr">Bắt đầu Nghe–Đọc</button><button data-a="sw">Phần Nói–Viết</button></div></div><div id="pt"></div>`;
+  app.onclick = e => {
+    const a = e.target.dataset.a; if (!a) return;
+    const box = document.createElement("div"); box.id="pt"; $("#pt").replaceWith(box); stopTimer();
+    if (a === "lr") quiz(box, ptIds, {minutes:PT.minutes, onDone:(n, list) => {
+      const ok = k => list.filter(q=>q.skill===k && q.pick!==null && q.shown[q.pick]===q.ans).length;
+      const l = ok("listening"), r = ok("reading"), b = bandOf(n);
+      S.placement = {score:n, l, r, date:ymd()}; S.group = b.id; save();
+      let tip = ""; if (l<5) tip += " Nghe yếu: đổi 5 câu Part 5 của thứ 5 thành 5 câu Part 2."; if (r<10) tip += " Đọc yếu: đổi 5 câu Part 2 của thứ 3 thành 5 câu Part 5.";
+      box.querySelector("#result").innerHTML = `<div class="card"><h2>Kết quả: ${n}/30 (nghe ${l}/10, đọc ${r}/20)</h2><p><b>${esc(b.name)}</b>. ${esc(b.advice)}${tip}</p></div>`;
+    }});
+    else {
+      box.innerHTML = PT.speakingWriting.map((x,i) => `<div class="card"><h2>${esc(x.id)} · ${esc(x.title)}</h2><p>${esc(x.instruction)}</p><div class="pass">${esc(x.text)}</div>
+        <div class="row">${x.prep?`<button data-t="${x.prep}" data-i="${i}">Chuẩn bị ${x.prep}s</button>`:""}<button data-t="${x.time}" data-i="${i}">Trả lời ${mmss(x.time)}</button><b class="big" id="c${i}"></b></div>
+        ${x.skill==="writing"?`<textarea data-d="pt-${x.id}">${esc(S.drafts["pt-"+x.id])}</textarea>`:""}</div>`).join("") + `<button class="pri" data-copy>Chép bài để nhờ Claude nhận xét</button>`;
+      box.oninput = ev => { if (ev.target.dataset.d) { S.drafts[ev.target.dataset.d] = ev.target.value; save(); } };
+      box.onclick = ev => {
+        const d = ev.target.dataset;
+        if (d.t) countdown($("#c"+d.i), +d.t);
+        if (d.copy !== undefined) copy("Hãy nhận xét bài test đầu vào Nói–Viết TOEIC của tôi bằng tiếng Việt. (Phần nói tôi dán bản chữ bên dưới.)\n\n" + PT.speakingWriting.map(x=>`[${x.id}] ${x.instruction}\n${x.text}\nBài của tôi: ${S.drafts["pt-"+x.id]||""}`).join("\n\n"));
+      };
+    }
+  };
+};
+function copy(text){
+  const fallback = () => prompt("Bấm Ctrl+C để chép:", text);
+  navigator.clipboard ? navigator.clipboard.writeText(text).then(()=>alert("Đã chép. Dán vào Claude nhé."), fallback) : fallback();
+}
+
+// ===== Từ vựng (ôn cách quãng 1-3-7-14-30 ngày) =====
+const STEPS = [1,3,7,14,30];
+let vocabSrc = "due";
+VIEWS.vocab = app => {
+  const all = allWords();
+  let deck = vocabSrc==="due" ? all.filter(v=>S.srs[v.id] && S.srs[v.id].due<=ymd())
+    : vocabSrc==="mine" ? S.words : all.filter(v=>v.week===+vocabSrc);
+  deck = deck.slice(); let i = 0, flip = false;
+  app.innerHTML = `<h1>Từ vựng</h1><div class="card"><select id="src" style="width:100%">
+    <option value="due">Đến hạn ôn hôm nay</option><option value="mine">Từ của tôi (${S.words.length})</option>
+    ${DATA.weeks.filter(w=>w.vocab.length).map(w=>`<option value="${w.week}">Tuần ${w.week}: ${esc(w.vocabTopic)}</option>`).join("")}</select></div>
+    <div id="fc"></div>
+    <details class="card"><summary>Thêm từ của tôi</summary><form id="add" class="row" style="margin-top:8px">
+    <input name="word" placeholder="Từ tiếng Anh" required><input name="meaning" placeholder="Nghĩa" required><input name="example" placeholder="Ví dụ"><button class="pri">Thêm</button></form></details>`;
+  const src = app.querySelector("#src"); src.value = vocabSrc;
+  src.onchange = () => { vocabSrc = src.value; go("vocab"); };
+  const draw = () => {
+    const v = deck[i];
+    $("#fc").innerHTML = !v ? `<div class="card">${vocabSrc==="due" ? "Không có từ đến hạn. Chọn một tuần để học 5 từ mới." : "Đã hết thẻ."}</div>`
+      : `<div class="card flash" data-f>${flip ? `<div class="big">${esc(v.meaning)}</div><p><i>${esc(v.example)}</i></p>` : `<div class="big">${esc(v.word)}</div><div class="mute">${esc(v.type)} · chạm để lật</div>`}</div>
+      <div class="row" style="justify-content:center;margin-bottom:12px"><button data-s>▶ Nghe</button><button data-r="0">✗ Quên</button><button class="pri" data-r="1">✓ Nhớ</button></div><p class="mute" style="text-align:center">${i+1}/${deck.length}</p>`;
+  };
+  $("#fc").onclick = e => {
+    const b = e.target.closest("button"), v = deck[i];
+    if (b && b.dataset.s !== undefined) return speak([["W", v.word+". "+v.example]]);
+    if (b && b.dataset.r !== undefined) {
+      const old = S.srs[v.id] ? S.srs[v.id].lv : -1;
+      const lv = +b.dataset.r ? Math.min(old+1, STEPS.length-1) : -1;
+      S.srs[v.id] = {lv, due: addDays(ymd(), STEPS[Math.max(lv,0)])}; touch();
+      i++; flip = false; return draw();
+    }
+    if (e.target.closest("[data-f]")) { flip = !flip; draw(); }
+  };
+  app.querySelector("#add").onsubmit = e => {
+    e.preventDefault(); const f = new FormData(e.target);
+    const v = {id:"my-"+Date.now(), word:f.get("word").trim(), meaning:f.get("meaning").trim(), example:f.get("example").trim(), type:"từ riêng"};
+    if (!v.word || !v.meaning) return;
+    S.words.push(v); S.srs[v.id] = {lv:-1, due:ymd()}; save(); go("vocab");
+  };
+  draw();
+};
+
+// ===== Nói và Viết =====
+function rubric(kind, week){
+  return `<div class="card"><h2>Tự chấm (0–3)</h2>${DATA.speakingWritingRubric[kind].map((c,i)=>`<div class="row" style="justify-content:space-between;margin:6px 0"><span>${esc(c)}</span><select data-rb="${i}">${[0,1,2,3].map(n=>`<option>${n}</option>`).join("")}</select></div>`).join("")}<button data-saverb="${kind}|${week}">Lưu điểm</button><p class="mute">${esc(DATA.speakingWritingRubric.scale)}</p></div>`;
+}
+function saveRubric(app, key){
+  const [kind, week] = key.split("|");
+  const pts = [...app.querySelectorAll("[data-rb]")].map(s=>+s.value);
+  S.rubric.push({date:ymd(), kind, week:+week, total:pts.reduce((a,b)=>a+b,0), max:pts.length*3}); touch(); alert("Đã lưu điểm.");
+}
+let swWeek = null;
+function swHeader(kind){
+  const n = now(); swWeek ||= n.sw[0];
+  const x = W(swWeek)[kind];
+  return {x, html:`<div class="card"><select id="wk" style="width:100%">${weekSelect(swWeek)}</select>${n.sw.length>1?`<p class="mute">Tuần này học 2 bài Nói–Viết: bài ${n.sw.join(" và ")}.</p>`:""}
+    <h2 style="margin-top:10px">${esc(x.task)}</h2><p class="mute">Trọng tâm: ${esc(x.focus)}</p><div class="pass">${esc(x.prompt)}</div>
+    <p class="mute">Mẫu câu:</p>${W(swWeek).phrases.map(p=>`<div>• ${esc(p)}</div>`).join("")}</div>`};
+}
+VIEWS.speak = app => {
+  const {x, html} = swHeader("speaking");
+  const [prep, ans] = /8–10/.test(x.task) ? [3,30] : /5–7/.test(x.task) ? [3,30] : /3–4/.test(x.task) ? [45,30] : /11/.test(x.task) && !/1–11/.test(x.task) ? [45,60] : [45,45];
+  app.innerHTML = `<h1>Nói</h1>${html}<div class="card"><h2>Đồng hồ & ghi âm</h2><p class="mute">Chuẩn bị ${prep}s, trả lời ${ans}s. Với dạng 5–7 và 8–10, câu 5, 6, 8, 9 chỉ có 15 giây. Đề kiểm tra nhiều câu: tính giờ từng câu.</p>
+    <div class="row"><button data-t="${prep}">Chuẩn bị ${prep}s</button><button data-t="15">15s</button><button class="pri" data-t="${ans}">Trả lời ${ans}s</button><b class="big" id="clk">00:00</b></div>
+    <div class="row"><button data-rec>🎙 Ghi âm</button><button data-stop disabled>■ Dừng</button></div><div id="au"></div></div>${rubric("speaking", swWeek)}`;
+  app.querySelector("#wk").onchange = e => { swWeek=+e.target.value; go("speak"); };
+  app.onclick = async e => {
+    const d = e.target.dataset;
+    if (d.t) countdown($("#clk"), +d.t);
+    if (d.saverb) saveRubric(app, d.saverb);
+    if (d.stop !== undefined && rec) rec.stop();
+    if (d.rec !== undefined) {
+      const btn = e.target;
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({audio:true});
+        if (tab !== "speak" || !btn.isConnected) return stream.getTracks().forEach(t=>t.stop());
+        const chunks = []; rec = new MediaRecorder(stream);
+        rec.ondataavailable = ev => chunks.push(ev.data);
+        rec.onstop = () => {
+          stream.getTracks().forEach(t=>t.stop());
+          if (!btn.isConnected) return;
+          const blob = new Blob(chunks, {type:rec.mimeType}), url = URL.createObjectURL(blob);
+          const ext = rec.mimeType.includes("mp4") ? "m4a" : "webm";
+          $("#au").innerHTML = `<p><audio controls src="${url}"></audio><br><a href="${url}" download="noi-tuan${swWeek}-${ymd()}.${ext}">⬇ Tải bản ghi</a></p>`;
+          btn.disabled = false; app.querySelector("[data-stop]").disabled = true; touch();
+        };
+        rec.start(); btn.disabled = true; app.querySelector("[data-stop]").disabled = false;
+      } catch(err) { $("#au").innerHTML = `<p class="warn">Không dùng được micro (${esc(err.name)}). Bạn vẫn dùng được đồng hồ.</p>`; }
+    }
+  };
+};
+VIEWS.write = app => {
+  const {x, html} = swHeader("writing");
+  const min = /6–7: trả/.test(x.task) ? 10 : /: bài luận|^Viết 8/.test(x.task) ? 30 : /đầy đủ/.test(x.task) ? 60 : 8;
+  const key = "w"+swWeek;
+  app.innerHTML = `<h1>Viết</h1>${html}<div class="card"><div class="row"><button data-t="${min*60}">Bấm giờ ${min} phút</button><button data-t="600">10 phút</button><button data-t="1800">30 phút</button><b class="big" id="clk">00:00</b></div>
+    <textarea id="txt" placeholder="Viết bài tiếng Anh ở đây, tự lưu khi gõ">${esc(S.drafts[key])}</textarea><div class="row" style="justify-content:space-between"><span class="mute" id="wc"></span><button class="pri" data-copy>Chép bài nhờ Claude chữa</button></div></div>${rubric("writing", swWeek)}`;
+  const ta = $("#txt");
+  const count = () => $("#wc").textContent = (ta.value.trim().match(/\S+/g)||[]).length + " từ";
+  count();
+  ta.oninput = () => { S.drafts[key] = ta.value; touch(); count(); };
+  app.querySelector("#wk").onchange = e => { swWeek=+e.target.value; go("write"); };
+  app.onclick = e => {
+    const d = e.target.dataset;
+    if (d.t) countdown($("#clk"), +d.t, () => alert("Hết giờ!"));
+    if (d.saverb) saveRubric(app, d.saverb);
+    if (d.copy !== undefined) copy(`Hãy chữa bài viết TOEIC của tôi bằng tiếng Việt: chỉ lỗi, giải thích và đưa bản sửa.\nDạng: ${x.task}. Trọng tâm: ${x.focus}.\nĐề: ${x.prompt}\n\nBài của tôi:\n${ta.value}`);
+  };
+};
+
+// ===== Sổ lỗi =====
+let wrongFilter = "";
+VIEWS.wrong = app => {
+  const items = Object.keys(S.wrong).map(ensureQ).filter(Boolean);
+  const keys = [...new Set(items.map(q => `Part ${q.part} · ${q.tag}`))];
+  if (!keys.includes(wrongFilter)) wrongFilter = "";
+  const list = items.filter(q => !wrongFilter || `Part ${q.part} · ${q.tag}` === wrongFilter);
+  app.innerHTML = `<h1>Sổ lỗi</h1><div class="card"><p class="mute">Câu làm sai tự vào đây; đúng 2 lần liên tiếp thì ra khỏi sổ.</p>
+    <div class="row"><select id="f"><option value="">Tất cả (${items.length})</option>${keys.map(k=>`<option ${k===wrongFilter?"selected":""}>${esc(k)}</option>`).join("")}</select>
+    <button class="pri" id="redo" ${list.length?"":"disabled"}>Làm lại ${list.length} câu</button></div></div><div id="qz">${list.length?"":`<div class="card">Chưa có lỗi nào.</div>`}</div>`;
+  $("#f").onchange = e => { wrongFilter = e.target.value; go("wrong"); };
+  $("#redo").onclick = () => { $("#redo").disabled = true; quiz($("#qz"), shuffle(list.map(q=>q.id))); };
+};
+
+// ===== Tiến độ =====
+VIEWS.progress = app => {
+  const n = now();
+  app.innerHTML = `<h1>Tiến độ</h1>
+  <div class="card"><h2>Tỉ lệ đúng theo Part</h2><p class="mute">Gồm cả câu kiểm tra nhanh. So với mục tiêu của đề thật.</p>${DATA.parts.map(p=>{const s=S.stats[p.part], pc=s?Math.round(s.ok/s.all*100):0, goal=Math.round(p.target/p.questions*100);
+    return `<div style="margin:8px 0"><div class="row" style="justify-content:space-between"><span>Part ${p.part} ${esc(p.name)}</span><span class="mute">${s?`${pc}% (${s.ok}/${s.all})`:"chưa làm"} · mục tiêu ${goal}%</span></div><div class="bar"><i style="width:${pc}%"></i></div></div>`}).join("")}</div>
+  <div class="card"><h2>Lộ trình ${n.total} tuần</h2><div class="grid">${plan().map((p,i)=>`<div class="ex" style="${i+1===n.i?"outline:2px solid var(--pri)":""}"><b>Tuần ${i+1}</b> ${S.learned[p.c]?"✅":""}<br><span class="mute">${esc(W(p.c).grammar.topic)}${W(p.c).milestone?" · 🚩 "+esc(W(p.c).milestone):""}</span></div>`).join("")}</div></div>
+  <div class="card"><h2>Mốc kiểm tra</h2>${DATA.milestones.map(m=>`<p><b>Sau bài tuần ${m.afterWeek}: ${esc(m.name)}</b> (đạt từ ${m.passRate*100}%)<br><span class="mute">${esc(m.content)}. Chưa đạt: ${esc(m.ifFail)}</span></p>`).join("")}</div>
+  <div class="card"><h2>Điểm đề đầy đủ</h2><form id="sc" class="row"><input name="l" type="number" min="0" max="495" placeholder="Nghe" style="width:100px" required><input name="r" type="number" min="0" max="495" placeholder="Đọc" style="width:100px" required><button class="pri">Lưu</button></form>
+    ${S.scores.map(s=>`<p>${s.date}: Nghe ${s.l}, Đọc ${s.r}, tổng ${s.l+s.r} ${s.l>=S.targets.listeningMin && s.r>=S.targets.readingMin && s.l+s.r>=S.targets.listeningReading?"✅ đạt":"— chưa đạt"}</p>`).join("")}</div>
+  <div class="card"><h2>Tự chấm Nói và Viết</h2>${S.rubric.length?S.rubric.slice(-12).reverse().map(r=>`<div>${r.date} · ${r.kind==="speaking"?"Nói":"Viết"} bài ${r.week}: <b>${r.total}/${r.max}</b></div>`).join(""):`<span class="mute">Chưa có.</span>`}</div>`;
+  $("#sc").onsubmit = e => { e.preventDefault(); const f = new FormData(e.target); S.scores.push({date:ymd(), l:+f.get("l"), r:+f.get("r")}); save(); go("progress"); };
+};
+
+// ===== Cài đặt =====
+VIEWS.settings = app => {
+  const T = [["listeningReading","Tổng Nghe–Đọc"],["listeningMin","Nghe tối thiểu"],["readingMin","Đọc tối thiểu"],["speaking","Nói"],["writing","Viết"]];
+  app.innerHTML = `<h1>Cài đặt</h1>
+  <div class="card"><label>Ngày bắt đầu<br><input type="date" id="st" value="${esc(S.start)}"></label>
+    <p><label>Nhóm lộ trình<br><select id="gr"><option value="">Chưa xếp (28 tuần)</option>${PT.bands.map(b=>`<option value="${b.id}" ${S.group===b.id?"selected":""}>${esc(b.name)} – ${b.totalWeeks} tuần</option>`).join("")}</select></label></p>
+    <div class="row"><button id="pause">Tạm dừng 1 tuần</button><button id="unpause" ${S.pauses?"":"disabled"}>Bỏ 1 tuần tạm dừng</button><span class="mute">Đã dừng ${S.pauses} tuần</span></div></div>
+  <div class="card"><h2>Mục tiêu</h2>${T.map(([k,l])=>`<p><label>${l}<br><input type="number" data-tg="${k}" value="${esc(S.targets[k])}"></label></p>`).join("")}</div>
+  <div class="card"><h2>Đồng bộ điện thoại và máy tính</h2>${SY.token
+    ? `<p>Đang bật. <span id="syncmsg">${esc(syncMsg)}</span></p><div class="row"><button class="pri" id="syncnow">Đồng bộ ngay</button><button id="syncoff">Tắt trên máy này</button></div>`
+    : `<p class="mute">Dán mã truy cập GitHub (chỉ cần quyền Gists) vào đây, làm một lần trên mỗi máy.</p><div class="row"><input type="password" id="tok" placeholder="github_pat_..." autocomplete="off"><button class="pri" id="syncon">Bật đồng bộ</button></div>`}</div>
+  <div class="card"><h2>Sao lưu</h2><p class="mute">Xuất file để giữ một bản dự phòng.</p>
+    <div class="row"><button class="pri" id="exp">Xuất dữ liệu</button><label>Nhập: <input type="file" id="imp" accept=".json"></label><button id="reset">Xoá tiến độ</button></div></div>`;
+  if ($("#syncon")) $("#syncon").onclick = async () => { const t = $("#tok").value.trim(); if (!t) return; SY = {token:t}; saveSY(); await sync(); if (syncMsg.startsWith("⚠")) { alert(syncMsg); SY = {}; saveSY(); } go("settings"); };
+  if ($("#syncnow")) $("#syncnow").onclick = sync;
+  if ($("#syncoff")) $("#syncoff").onclick = () => { SY = {}; syncMsg = ""; saveSY(); go("settings"); };
+  $("#st").onchange =e => { if (e.target.value) { S.start = e.target.value; save(); } };
+  $("#gr").onchange = e => { S.group = e.target.value || null; swWeek = learnWeek = null; save(); };
+  $("#pause").onclick = () => { S.pauses++; swWeek = learnWeek = null; save(); go("settings"); };
+  $("#unpause").onclick = () => { S.pauses--; swWeek = learnWeek = null; save(); go("settings"); };
+  app.querySelectorAll("[data-tg]").forEach(i => i.onchange = () => { S.targets[i.dataset.tg] = +i.value; save(); });
+  $("#exp").onclick = () => { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify(S,null,1)],{type:"application/json"})); a.download = `toeic600-saoluu-${ymd()}.json`; a.click(); };
+  $("#imp").onchange = async e => {
+    try {
+      const o = JSON.parse(await e.target.files[0].text());
+      const obj = v => v && typeof v === "object" && !Array.isArray(v);
+      if (!/^\d{4}-\d\d-\d\d$/.test(o.start) || !obj(o.srs) || !obj(o.wrong) || !Array.isArray(o.words)) throw 0;
+      if (!confirm("Thay toàn bộ tiến độ hiện tại bằng file này?")) return;
+      S = Object.assign(DEF(), o); save(); swWeek = learnWeek = null; go("today");
+    } catch(err) { alert("File sao lưu không hợp lệ."); }
+  };
+  $("#reset").onclick = () => { if (confirm("Xoá toàn bộ tiến độ? Không khôi phục được.")) { S = DEF(); save(); go("today"); } };
+};
+
+go("today");
+sync();
+document.addEventListener("visibilitychange", () => sync());
+window.addEventListener("online", () => sync());
+</script>
+</body>
+</html>
